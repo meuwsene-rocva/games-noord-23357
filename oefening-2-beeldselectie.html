@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oefening 2 · Beeldselectie & rechten-check — MBO College Noord · KD 23357</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ED1A3B'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='18' font-weight='bold' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E">
-  
-  
-  
   <style>
 /* MBO College Noord · KD 23357 Mediaredactie · v2 Oefenwerkplaats Huisstijl */
 :root {
@@ -1149,6 +1146,187 @@ label.field-label { display: block; font-size: 13px; font-weight: 700; margin-bo
   background: linear-gradient(90deg, #1E293B 0%, #1E293B 68%, #451A03 68%, #451A03 84%, #450A0A 84%, #450A0A 100%);
 }
 
+/* Ronde 3: Bronnentijdlijn, Feitennotitieblok, Mobiel/Krant-voorvertoning & Verschilstrook */
+.source-timeline {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.timeline-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  position: relative;
+  margin-top: 8px;
+}
+.timeline-node {
+  text-align: left;
+  background: var(--surface-subtle);
+  border: 2px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--brand-text);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.timeline-node:hover { border-color: var(--brand-text); }
+.timeline-node.node-active { border-color: #1D4ED8; background: #EFF6FF; }
+.timeline-node.node-flagged { border-color: var(--stop-border); background: #FEF2F2; }
+.timeline-time { font-size: 11px; font-weight: 800; color: #1E3A5F; text-transform: uppercase; letter-spacing: 0.03em; }
+.timeline-label { font-size: 12px; font-weight: 700; line-height: 1.25; }
+
+.fact-notepad {
+  background: repeating-linear-gradient(#FFFDF7 0px, #FFFDF7 31px, #EAE2CF 32px);
+  border: 1px solid #DDD2B8;
+  border-left: 4px solid #D97706;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.fact-row-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.preview-toggle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.preview-tabs {
+  display: inline-flex;
+  background: #E2E8F0;
+  border-radius: 7px;
+  padding: 3px;
+  gap: 3px;
+}
+.preview-tab-btn {
+  min-height: 32px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--brand-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.preview-tab-btn.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.phone-frame {
+  max-width: 310px;
+  margin: 0 auto;
+  background: #0F172A;
+  border-radius: 22px;
+  padding: 10px 9px 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+}
+.phone-notch {
+  width: 74px;
+  height: 6px;
+  background: #334155;
+  border-radius: 999px;
+  margin: 0 auto 8px;
+}
+.phone-screen {
+  background: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.phone-push {
+  background: #F1F5F9;
+  border-bottom: 1px solid #CBD5E1;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: #1E293B;
+}
+
+.newspaper-frame {
+  background: #FCFBF7;
+  border: 1px solid #C8C0AE;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.newspaper-head {
+  border-bottom: 3px double #1E293B;
+  padding: 8px 12px 6px;
+  text-align: center;
+  background: #F5F1E6;
+}
+.newspaper-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0F172A;
+}
+.newspaper-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #475569;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+.newspaper-hl {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0F172A;
+  margin: 0 0 8px;
+}
+
+.diff-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  margin-top: 8px;
+}
+
+.page-article-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.doc-type-bar .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 920px) {
+  .timeline-rail, .fact-row-link { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .timeline-rail, .fact-row-link, .page-article-cols { grid-template-columns: 1fr; }
+}
+
 /* Footer */
 .site-footer {
   max-width: 1220px;
@@ -2071,7 +2249,8 @@ window.KDSvg = (function () {
   };
 })();
 
-/* Oefening 2 (v3): Beeldselectie & rechten-check op de lichtbak — actief onderzoeken met loep & afwijslabels (B1-K2-W4, KD p. 11–12) */
+/* Oefening 2 (Ronde 3): Beeldselectie, herkomst & rechten-check op de lichtbak met live artikelpagina-preview
+   Geen lege beeldvakken; start met ongeschikt conceptbeeld dat de student onderzoekt, vervangt en kadert (B1-K2-W4, KD p. 11–12) */
 window.KDGame2 = (function () {
   const REJECT_REASONS = ['Geen licentie', 'Alleen print / embargo', 'Geen toestemming personen'];
 
@@ -2079,13 +2258,19 @@ window.KDGame2 = (function () {
     {
       id: 'A',
       label: 'Variant A · Nieuwssite 16:9 (groen & bankjes)',
-      briefing: 'Kies voor de online nieuwssite (liggend 16:9) één geschikt beeld bij het bericht over het vernieuwde groen en de bankjes op Buurtplein Buiksloot. Onderzoek elk beeld en de fictieve gebruiksafspraak zelf, kader scherp in en vul credit en alt-tekst in.',
+      briefing: 'In het artikelconcept over Buurtplein Buiksloot staat nog een voorlopig beeld. Controleer op de lichtbak herkomst, gebruiksrecht en uitsnede (liggend 16:9), vervang een ongeschikt beeld en bekijk het resultaat op de artikelpagina.',
+      articleKicker: 'WIJKNIEUWS · BUIKSLOOT',
+      articleHeadline: 'Buurtplein Buiksloot krijgt extra bomen en nieuwe zitbankjes',
+      articleCol1: 'Bewoners van Buiksloot kunnen vanaf deze week gebruikmaken van vernieuwde plantsoenen en houten bankjes op het buurtplein.',
+      articleCol2: 'Volgens het stadsdeel zorgen de extra bomen voor meer schaduw en waterberging tijdens warme zomerdagen.',
       targetRatio: '16:9',
       targetPlatform: 'Nieuwssite (liggend 16:9)',
+      initialDraftPhotoId: 'stock_watermerk',
       idealCenter: { xMin: 34, xMax: 66, yMin: 38, yMax: 72 },
       photos: [
         {
           id: 'plein_groen', fileName: 'IMG_4021.jpg', title: 'Buurtplein met bomen en bankje', res: '2400 × 1600 px',
+          origin: 'Eigen redactiefotograaf S. Vermeer (opname gisteren op Buurtplein Buiksloot)',
           persons: 'Twee wandelaars op de rug gezien (niet herkenbaar)',
           agreement: 'Fictieve gebruiksafspraak: Eigen redactiefoto (S. Vermeer) — vrij voor online nieuwssite en social mét naamsvermelding “Foto: S. Vermeer / Redactie Noord”.',
           allowed: true, expectedCredit: /vermeer/i, creditExample: 'Foto: S. Vermeer / Redactie Noord',
@@ -2093,6 +2278,7 @@ window.KDGame2 = (function () {
         },
         {
           id: 'speelplek_kinderen', fileName: 'IMG_4022.jpg', title: 'Speelplek op het buurtplein', res: '2200 × 1500 px',
+          origin: 'Ingezonden buurtfoto via redactietip (geen fotograafovereenkomst)',
           persons: 'Twee minderjarigen herkenbaar op voorgrond',
           agreement: 'Fictieve gebruiksafspraak: Ingezonden buurtfoto — minderjarigen herkenbaar in beeld; géén getekende toestemmingsverklaring van ouders aanwezig.',
           allowed: false,
@@ -2100,6 +2286,7 @@ window.KDGame2 = (function () {
         },
         {
           id: 'stock_watermerk', fileName: 'IMG_4023.jpg', title: 'Overzicht plein (beeldbank)', res: '1200 × 800 px',
+          origin: 'Commerciële beeldbank (proefdownload met diagonaal watermerk)',
           persons: 'Geen personen in beeld',
           agreement: 'Fictieve gebruiksafspraak: Voorbeeldweergave van beeldbank — géén licentie aangeschaft.',
           allowed: false,
@@ -2107,6 +2294,7 @@ window.KDGame2 = (function () {
         },
         {
           id: 'fietsenstalling', fileName: 'IMG_4024.jpg', title: 'Vernieuwde fietsenstalling', res: '2400 × 1600 px',
+          origin: 'Externe wijkfotograaf M. El-Amrani (printcontract wijkkrant)',
           persons: 'Geen personen in beeld',
           agreement: 'Fictieve gebruiksafspraak: Wijkfotograaf M. El-Amrani — uitsluitend vrijgegeven voor de gedrukte wijkkrant, NIET voor online publicatie.',
           allowed: false,
@@ -2117,13 +2305,19 @@ window.KDGame2 = (function () {
     {
       id: 'B',
       label: 'Variant B · Social 4:5 (fietsenstalling)',
-      briefing: 'Kies voor het social-nieuwsbericht (staand 4:5) één geschikt beeld bij de vernieuwde fietsenstalling op Buurtplein Buiksloot. Onderzoek de gewijzigde gebruiksafspraken, kader in 4:5 en vul credit en alt-tekst in.',
+      briefing: 'Voor het social-nieuwsbericht (staand 4:5) over de nieuwe fietsenstalling staat al een voorlopig beeld klaar. Controleer herkomst, gebruiksrecht en kadrering, vervang een ongeschikt beeld en bekijk de pagina-preview.',
+      articleKicker: 'MOBILITEIT · BUIKSLOOT',
+      articleHeadline: 'Overdekte fietsenstalling op Buurtplein Buiksloot geopend',
+      articleCol1: 'Forensen en bezoekers kunnen nu droog parkeren onder de vernieuwde overkapping met plek voor extra bakfietsen.',
+      articleCol2: 'De nieuwe stalling moet de stoepen rond de winkels vrij houden voor voetgangers en kinderwagens.',
       targetRatio: '4:5',
       targetPlatform: 'Social nieuwsbericht (staand 4:5)',
+      initialDraftPhotoId: 'plein_groen',
       idealCenter: { xMin: 34, xMax: 66, yMin: 36, yMax: 72 },
       photos: [
         {
           id: 'fietsenstalling', fileName: 'IMG_5101.jpg', title: 'Vernieuwde fietsenstalling', res: '2400 × 1600 px',
+          origin: 'Eigen redactiefotograaf M. El-Amrani (vandaag gemaakt bij opening)',
           persons: 'Geen personen in beeld',
           agreement: 'Fictieve gebruiksafspraak: Eigen redactiefoto (M. El-Amrani) — vrij voor web en social mét naamsvermelding “Foto: M. El-Amrani / Redactie Noord”.',
           allowed: true, expectedCredit: /amrani/i, creditExample: 'Foto: M. El-Amrani / Redactie Noord',
@@ -2131,6 +2325,7 @@ window.KDGame2 = (function () {
         },
         {
           id: 'plein_groen', fileName: 'IMG_5102.jpg', title: 'Buurtplein met bomen en bankje', res: '2400 × 1600 px',
+          origin: 'Freelancefotograaf S. Vermeer (eenmalige printafspraak)',
           persons: 'Wandelaars op de rug gezien',
           agreement: 'Fictieve gebruiksafspraak: Freelancefotograaf S. Vermeer — afspraak geldt uitsluitend voor gedrukte wijkkrant, geen social-rechten.',
           allowed: false,
@@ -2138,6 +2333,7 @@ window.KDGame2 = (function () {
         },
         {
           id: 'speelplek_kinderen', fileName: 'IMG_5103.jpg', title: 'Speelplek op het buurtplein', res: '2200 × 1500 px',
+          origin: 'Ingezonden buurtfoto (geen toestemmingsformulier ontvangen)',
           persons: 'Twee minderjarigen herkenbaar',
           agreement: 'Fictieve gebruiksafspraak: Ingezonden buurtfoto — minderjarigen herkenbaar zonder toestemmingsverklaring.',
           allowed: false,
@@ -2145,6 +2341,7 @@ window.KDGame2 = (function () {
         },
         {
           id: 'stock_watermerk', fileName: 'IMG_5104.jpg', title: 'Overzicht plein (beeldbank)', res: '1200 × 800 px',
+          origin: 'Externe beeldbank (proefbestand met watermerk)',
           persons: 'Geen personen',
           agreement: 'Fictieve gebruiksafspraak: Beeldbank-preview zonder aangeschafte licentie.',
           allowed: false,
@@ -2155,13 +2352,19 @@ window.KDGame2 = (function () {
     {
       id: 'C',
       label: 'Variant C · Nieuwssite 16:9 (fietsenstalling)',
-      briefing: 'Kies voor de online nieuwssite (liggend 16:9) het vrijgegeven beeld van de fietsenstalling op Buurtplein Buiksloot. Onderzoek de gebruiksafspraken, kader in 16:9 en vul credit en alt-tekst in.',
+      briefing: 'Controleer het voorlopige beeld bij het online bericht (16:9) over de fietsenstalling op Buurtplein Buiksloot. Toets herkomst, gebruiksrecht en uitsnede, vervang het ongeschikte beeld en controleer het resultaat op de pagina.',
+      articleKicker: 'AMSTERDAM-NOORD · INFRASTRUCTUUR',
+      articleHeadline: 'Extra fietsparkeerplekken klaar bij Buurtplein Buiksloot',
+      articleCol1: 'De vernieuwde overdekte stalling biedt ruimte aan ruim veertig fietsen direct naast het buurtwinkelcentrum.',
+      articleCol2: 'Met de uitbreiding wil het stadsdeel foutgeparkeerde fietsen rond het plein terugdringen.',
       targetRatio: '16:9',
       targetPlatform: 'Nieuwssite (liggend 16:9)',
+      initialDraftPhotoId: 'plein_groen',
       idealCenter: { xMin: 34, xMax: 66, yMin: 36, yMax: 72 },
       photos: [
         {
           id: 'fietsenstalling', fileName: 'IMG_6201.jpg', title: 'Vernieuwde fietsenstalling', res: '2600 × 1730 px',
+          origin: 'Eigen redactiefotograaf R. de Vries (opname op locatie)',
           persons: 'Geen personen in beeld',
           agreement: 'Fictieve gebruiksafspraak: Eigen redactiefoto (R. de Vries) — vrij voor nieuwssite mét vermelding “Foto: R. de Vries”.',
           allowed: true, expectedCredit: /vries/i, creditExample: 'Foto: R. de Vries',
@@ -2169,6 +2372,7 @@ window.KDGame2 = (function () {
         },
         {
           id: 'plein_groen', fileName: 'IMG_6202.jpg', title: 'Buurtplein met bomen en bankjes', res: '640 × 400 px',
+          origin: 'Voorlopige archieffoto projectbureau (onder embargo)',
           persons: 'Wandelaars op de rug',
           agreement: 'Fictieve gebruiksafspraak: Voorlopige archieffoto onder embargo tot volgende maand — nog niet vrijgegeven.',
           allowed: false,
@@ -2176,6 +2380,7 @@ window.KDGame2 = (function () {
         },
         {
           id: 'speelplek_kinderen', fileName: 'IMG_6203.jpg', title: 'Speelplek op het buurtplein', res: '2200 × 1500 px',
+          origin: 'Ingezonden buurtfoto (zonder oudertoestemming)',
           persons: 'Twee minderjarigen herkenbaar',
           agreement: 'Fictieve gebruiksafspraak: Geen toestemmingsverklaring van ouders aanwezig.',
           allowed: false,
@@ -2183,6 +2388,7 @@ window.KDGame2 = (function () {
         },
         {
           id: 'stock_watermerk', fileName: 'IMG_6204.jpg', title: 'Overzicht plein (beeldbank)', res: '1200 × 800 px',
+          origin: 'Commerciële beeldbank (proefweergave)',
           persons: 'Geen personen',
           agreement: 'Fictieve gebruiksafspraak: Demo-voorbeeld zonder licentie.',
           allowed: false,
@@ -2208,30 +2414,36 @@ window.KDGame2 = (function () {
     function initVariant(idx) {
       variantIdx = idx % VARIANTS.length;
       const v = VARIANTS[variantIdx];
+      const draftPhoto = v.photos.find(function (p) { return p.id === v.initialDraftPhotoId; }) || v.photos[0];
       state = {
         variant: v,
         photosOrder: KDApp.shuffle(v.photos, variantIdx + 3),
-        selectedPhotoId: null,
-        blockedPhotoId: null, // wordt pas zichtbaar bij goedkeuren/proefcheck op een onrechtmatig beeld!
+        selectedPhotoId: draftPhoto.id, // Geen leeg beeldvak: start direct met conceptbeeld om te inspecteren en vervangen!
+        hasReplacedDraft: false,
+        rightsChecked: {}, // { [photoId]: true } wanneer student herkomst & gebruiksrecht voor dit beeld heeft afgevinkt
+        blockedPhotoId: null,
         rejectTags: {},
         loupeOn: false,
         ratio: '1:1',
-        zoom: 110,
-        cropX: 6, // bewust iets uit het midden gestart zodat student echt moet kadreren!
+        zoom: 112,
+        cropX: 6, // bewust uit het midden zodat de student actief kadert
         cropY: 4,
         credit: '',
         altText: '',
         mistakes: 0,
         showHelp: false,
-        statusBanner: { tone: 'tone-info', icon: 'ℹ', html: '<strong>Start op de lichtbak:</strong> inspecteer de vier beelden met de loep en lees per beeld de fictieve gebruiksafspraak.' },
+        statusBanner: {
+          tone: 'tone-info',
+          icon: 'ℹ',
+          html: '<strong>Conceptbeeld geladen (' + KDApp.esc(draftPhoto.fileName) + '):</strong> controleer herkomst, gebruiksrecht en uitsnede met de lichtbak en inspectie-loep. Vervang het beeld als het ongeschikt is.'
+        },
         completed: false
       };
       render();
     }
 
     function currentPhoto() {
-      if (!state.selectedPhotoId) return null;
-      return state.photosOrder.find(function (p) { return p.id === state.selectedPhotoId; }) || null;
+      return state.photosOrder.find(function (p) { return p.id === state.selectedPhotoId; }) || state.photosOrder[0];
     }
 
     function clampCrop() {
@@ -2255,24 +2467,37 @@ window.KDGame2 = (function () {
       const d = clampCrop();
       const prefix = isTrial ? 'Proefcheck (telt niet mee): ' : '';
 
-      if (!photo) {
-        if (!isTrial) state.mistakes++;
-        KDApp.playTone('warn');
-        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Nog geen beeld gekozen:</strong> klik eerst een beeld op de lichtbak aan.' };
-        render(); return;
-      }
       if (!photo.allowed) {
         state.blockedPhotoId = photo.id;
         if (!isTrial) state.mistakes++;
         KDApp.playTone('stop');
-        state.statusBanner = { tone: 'tone-stop', icon: '⛔', html: '<strong>' + prefix + KDApp.esc(photo.blockReason) + '</strong> Publicatie is geblokkeerd — kies een vrijgegeven beeld om te herstellen.' };
+        state.statusBanner = {
+          tone: 'tone-stop',
+          icon: '⛔',
+          html: '<strong>' + prefix + KDApp.esc(photo.blockReason) + '</strong> Publicatie op de artikelpagina is geblokkeerd — wijs dit beeld af en kies een vrijgegeven vervanger op de lichtbak.'
+        };
         render(); return;
       }
       state.blockedPhotoId = null;
+
+      if (!state.rightsChecked[photo.id]) {
+        if (!isTrial) state.mistakes++;
+        KDApp.playTone('warn');
+        state.statusBanner = {
+          tone: 'tone-warn',
+          icon: '⚠',
+          html: '<strong>' + prefix + 'Herkomst &amp; gebruiksrecht nog niet bevestigd:</strong> vink bij het gekozen beeld aan dat herkomst en gebruiksrecht kloppen voor ' + KDApp.esc(v.targetPlatform) + '.'
+        };
+        render(); return;
+      }
       if (state.ratio !== v.targetRatio) {
         if (!isTrial) state.mistakes++;
         KDApp.playTone('warn');
-        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Verkeerd platformformaat:</strong> de opdracht vraagt <strong>' + KDApp.esc(v.targetRatio) + '</strong> (' + KDApp.esc(v.targetPlatform) + ').' };
+        state.statusBanner = {
+          tone: 'tone-warn',
+          icon: '⚠',
+          html: '<strong>' + prefix + 'Verkeerd platformformaat:</strong> de opdracht vraagt <strong>' + KDApp.esc(v.targetRatio) + '</strong> (' + KDApp.esc(v.targetPlatform) + ').'
+        };
         render(); return;
       }
       const cx = state.cropX + d.w / 2;
@@ -2280,34 +2505,51 @@ window.KDGame2 = (function () {
       if (cx < v.idealCenter.xMin || cx > v.idealCenter.xMax || cy < v.idealCenter.yMin || cy > v.idealCenter.yMax) {
         if (!isTrial) state.mistakes++;
         KDApp.playTone('warn');
-        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Uitsnede bijstellen:</strong> het hoofdonderwerp staat nog te veel aan de rand. Centreer met het kader en/of zoom.' };
+        state.statusBanner = {
+          tone: 'tone-warn',
+          icon: '⚠',
+          html: '<strong>' + prefix + 'Uitsnede bijstellen:</strong> het hoofdonderwerp staat nog te veel aan de rand. Schuif het uitsnedekader in het midden en bekijk het effect op de artikelpagina.'
+        };
         render(); return;
       }
       if (!photo.expectedCredit.test(state.credit.trim())) {
         if (!isTrial) state.mistakes++;
         KDApp.playTone('warn');
-        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Fotocredit onvolledig:</strong> vermeld de fotograaf precies zoals in de gebruiksafspraak staat.' };
+        state.statusBanner = {
+          tone: 'tone-warn',
+          icon: '⚠',
+          html: '<strong>' + prefix + 'Fotocredit onvolledig:</strong> vermeld de fotograaf precies zoals in de gebruiksafspraak staat.'
+        };
         render(); return;
       }
       const alt = state.altText.trim();
       if (alt.length < 12 || /^foto van|^afbeelding van/i.test(alt) || !photo.altTerms.test(alt)) {
         if (!isTrial) state.mistakes++;
         KDApp.playTone('warn');
-        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Alt-tekst verbeteren:</strong> beschrijf kort en feitelijk wat er te zien is (min. 12 tekens, begin niet met “foto van”).' };
+        state.statusBanner = {
+          tone: 'tone-warn',
+          icon: '⚠',
+          html: '<strong>' + prefix + 'Alt-tekst verbeteren:</strong> beschrijf kort en feitelijk wat er in beeld te zien is (min. 12 tekens, begin niet met “foto van”).'
+        };
         render(); return;
       }
 
       if (isTrial) {
         KDApp.playTone('ok');
-        state.statusBanner = { tone: 'tone-ok', icon: '✓', html: '<strong>Proefcheck geslaagd (telt niet mee):</strong> Beeld, kadrering, credit en alt-tekst zijn in orde. Klik op <em>Beeld goedkeuren</em>.' };
+        state.statusBanner = {
+          tone: 'tone-ok',
+          icon: '✓',
+          html: '<strong>Proefcheck geslaagd (telt niet mee):</strong> Beeldvervanging, herkomst/rechten, ' + KDApp.esc(v.targetRatio) + '-uitsnede, credit en alt-tekst zijn in orde. Klik op <em>Beeld goedkeuren</em>.'
+        };
         render(); return;
       }
 
       state.completed = true;
       KDApp.playTone('ok');
       state.statusBanner = {
-        tone: 'tone-ok', icon: '✓',
-        html: '<strong>Beeld goedgekeurd (B1-K2-W4)!</strong> Gebruiksafspraak klopt, sterke ' + KDApp.esc(v.targetRatio) + '-compositie en credit + alt-tekst compleet.'
+        tone: 'tone-ok',
+        icon: '✓',
+        html: '<strong>Beeld goedgekeurd op de artikelpagina (B1-K2-W4)!</strong> Ongeschikt conceptbeeld vervangen, herkomst &amp; gebruiksrecht gecontroleerd, scherp gekaderd in ' + KDApp.esc(v.targetRatio) + ' en voorzien van credit en alt-tekst.'
       };
       if (opts && opts.onComplete) opts.onComplete({ mistakes: state.mistakes, variant: v.id });
       render();
@@ -2317,19 +2559,26 @@ window.KDGame2 = (function () {
       const v = state.variant;
       const photo = currentPhoto();
       const d = clampCrop();
-      const isBlockedShown = Boolean(photo && state.blockedPhotoId === photo.id);
-
-      // Neutrale voortgang vóór goedkeuring (verklapt nooit of de foto goed is!)
-      const progress = state.completed ? 100 : (
-        (photo ? 25 : 0) +
-        (photo && state.ratio === v.targetRatio ? 20 : 0) +
-        (state.credit.trim().length > 3 ? 20 : 0) +
-        (state.altText.trim().length >= 12 ? 20 : 0)
-      );
-
+      const isBlockedShown = state.blockedPhotoId === photo.id;
+      const isDraftInitial = photo.id === v.initialDraftPhotoId;
       const cx = state.cropX + d.w / 2;
       const cy = state.cropY + d.h / 2;
-      const compGood = photo && cx >= v.idealCenter.xMin && cx <= v.idealCenter.xMax && cy >= v.idealCenter.yMin && cy <= v.idealCenter.yMax;
+      const compGood = cx >= v.idealCenter.xMin && cx <= v.idealCenter.xMax && cy >= v.idealCenter.yMin && cy <= v.idealCenter.yMax;
+      const rightsDone = !!state.rightsChecked[photo.id];
+
+      // Eerlijke, neutrale voortgang (0% bij start ondanks voorgeladen conceptbeeld)
+      const progress = state.completed ? 100 : (
+        (state.hasReplacedDraft ? 20 : 0) +
+        (rightsDone ? 20 : 0) +
+        (state.ratio === v.targetRatio ? 15 : 0) +
+        (compGood ? 10 : 0) +
+        (state.credit.trim().length > 3 ? 15 : 0) +
+        (state.altText.trim().length >= 12 ? 10 : 0)
+      );
+
+      const pageStatus = state.completed
+        ? '✓ PUBLICATIEKLAAR'
+        : (isBlockedShown ? '⛔ GEBLOKKEERD' : (isDraftInitial ? 'CONCEPTBEELD' : 'BEELD VERVANGEN'));
 
       container.innerHTML = `
         <section class="compact-task-bar" aria-label="Praktijkopdracht Oefening 2">
@@ -2341,7 +2590,7 @@ window.KDGame2 = (function () {
               <span class="badge">${KDApp.esc(v.label)}</span>
               ${state.completed ? '<span class="badge badge-ok">✓ Afgerond</span>' : ''}
             </div>
-            <h1>Beeldselectie &amp; rechten-check op de lichtbak</h1>
+            <h1>Beeldselectie, herkomst &amp; rechten-check op de lichtbak</h1>
           </div>
           <div class="compact-task-actions">
             <button type="button" class="btn btn-sm" id="g2-help-btn" aria-expanded="${state.showHelp}">📋 Stappenplan</button>
@@ -2361,110 +2610,152 @@ window.KDGame2 = (function () {
               <div class="help-drawer" role="region" aria-label="Stappenplan en vaktaal">
                 <h3>Stappenplan op de lichtbak</h3>
                 <ol>
-                  <li>Inspecteer alle vier de foto’s (gebruik eventueel de <strong>🔍 Loep</strong>) en lees steeds de fictieve <strong>gebruiksafspraak</strong>.</li>
-                  <li>Markeer afgewezen foto’s optioneel met een afwijslabel om overzicht te houden.</li>
-                  <li>Kies het beeld dat vrijgegeven is voor <strong>${KDApp.esc(v.targetPlatform)}</strong>, stel het formaat in op <strong>${KDApp.esc(v.targetRatio)}</strong> en centreer het onderwerp met het regel-van-derden-kader.</li>
-                  <li>Vul de fotocredit (volgens gebruiksafspraak) en een feitelijke alt-tekst in.</li>
+                  <li>Inspecteer het geladen conceptbeeld met de <strong>🔍 Inspectie-loep</strong> en controleer <strong>herkomst</strong> en <strong>gebruiksrecht</strong>.</li>
+                  <li>Is een beeld ongeschikt (watermerk, alleen drukwerk, embargo of herkenbare minderjarigen zonder toestemming)? Markeer het met een afwijslabel en klik op een vervangend beeld op de lichtbak.</li>
+                  <li>Bevestig bij het geschikte beeld de herkomst- en rechtencontrole, stel het formaat in op <strong>${KDApp.esc(v.targetRatio)}</strong> en centreer het hoofdonderwerp met het cropkader.</li>
+                  <li>Vul de fotocredit (conform gebruiksafspraak) en een feitelijke alt-tekst in en bekijk het eindresultaat op de artikelpagina rechts.</li>
                 </ol>
                 <div class="vaktaal-grid">
-                  <span class="vaktaal-chip"><strong>Inspectie-loep:</strong> detailcontrole op watermerk, scherpte en herkenbaarheid</span>
-                  <span class="vaktaal-chip"><strong>Regel van derden:</strong> 3×3-hulpraster voor evenwichtige compositie</span>
-                  <span class="vaktaal-chip"><strong>Fotocredit:</strong> verplichte naamsvermelding bij het beeld</span>
+                  <span class="vaktaal-chip"><strong>Lichtbak:</strong> werkblad om alle beschikbare beelden naast elkaar te beoordelen</span>
+                  <span class="vaktaal-chip"><strong>Herkomst &amp; gebruiksrecht:</strong> wie maakte de foto en voor welk platform is die vrijgegeven?</span>
+                  <span class="vaktaal-chip"><strong>Cropkader (3×3):</strong> uitsnede en verhouding afstemmen op web (16:9) of social (4:5)</span>
                 </div>
               </div>
             ` : ''}
 
-            <div class="studio-surface" aria-label="Lichtbak en camera-zoeker">
+            <div class="studio-surface" aria-label="Lichtbak en bedienbaar cropkader">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-                <strong style="font-size:15px;">📷 Camera-zoeker (${KDApp.esc(v.targetPlatform)})</strong>
+                <strong style="font-size:15px;">📷 Lichtbak-zoeker · ${KDApp.esc(photo.fileName)} (${KDApp.esc(v.targetPlatform)})</strong>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;" role="group" aria-label="Zoekerbediening">
-                  ${photo ? `<button type="button" class="btn btn-sm ${state.loupeOn ? 'btn-active' : 'btn-ghost-dark'}" id="g2-loupe-btn" aria-pressed="${state.loupeOn}">🔍 ${state.loupeOn ? 'Loep uit' : 'Inspectie-loep'}</button>` : ''}
+                  <button type="button" class="btn btn-sm ${state.loupeOn ? 'btn-active' : 'btn-ghost-dark'}" id="g2-loupe-btn" aria-pressed="${state.loupeOn}">🔍 ${state.loupeOn ? 'Loep uit' : 'Inspectie-loep'}</button>
                   ${['16:9', '4:5', '1:1'].map(function (r) {
                     return `<button type="button" class="btn btn-sm ${state.ratio === r ? 'btn-primary' : 'btn-ghost-dark'}" data-ratio="${r}" aria-pressed="${state.ratio === r}">${r}</button>`;
                   }).join('')}
                 </div>
               </div>
 
-              ${photo ? `
-                <div class="crop-stage ${state.loupeOn ? 'loupe-active' : ''}" id="g2-crop-stage">
-                  ${KDSvg.photoSvg(photo.id)}
-                  ${!state.loupeOn ? `
-                    <div class="crop-frame" id="g2-crop-frame" tabindex="0" role="slider" aria-label="Uitsnedekader verplaatsen met pijltjestoetsen of slepen" aria-valuetext="Horizontaal ${Math.round(state.cropX)} procent, verticaal ${Math.round(state.cropY)} procent" style="left:${state.cropX}%;top:${state.cropY}%;width:${d.w}%;height:${d.h}%;">
-                      <span class="crop-frame-label">${state.ratio} · ${compGood ? '✓ Compositie gecentreerd' : 'Schuif op onderwerp'}</span>
-                    </div>
-                  ` : ''}
-                  ${isBlockedShown ? `
-                    <div class="crop-blocked-stamp" role="alert">
-                      <span style="font-size:28px;">⛔</span>
-                      <span style="font-size:15px;">GEBLOKKEERD VOLGENS GEBRUIKSAFSPRAAK</span>
-                      <span style="font-size:13px;font-weight:500;max-width:420px;">${KDApp.esc(photo.blockReason)}</span>
-                    </div>
-                  ` : ''}
-                </div>
-                <div class="crop-controls">
-                  <span style="font-size:13px;color:#CBD5E1;font-weight:600;">Kader:</span>
-                  <button type="button" class="btn btn-sm btn-ghost-dark" id="g2-left" aria-label="Kader naar links">←</button>
-                  <button type="button" class="btn btn-sm btn-ghost-dark" id="g2-up" aria-label="Kader omhoog">↑</button>
-                  <button type="button" class="btn btn-sm btn-ghost-dark" id="g2-down" aria-label="Kader omlaag">↓</button>
-                  <button type="button" class="btn btn-sm btn-ghost-dark" id="g2-right" aria-label="Kader naar rechts">→</button>
-                  <label style="font-size:13px;color:#CBD5E1;font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-left:auto;">
-                    Zoom:
-                    <input type="range" id="g2-zoom" min="100" max="150" step="5" value="${state.zoom}" style="width:110px;">
-                    <span>${state.zoom}%</span>
-                  </label>
-                </div>
-              ` : `
-                <div class="crop-stage" style="display:flex;align-items:center;justify-content:center;color:#CBD5E1;text-align:center;padding:24px;">
-                  <div>
-                    <div style="font-size:28px;margin-bottom:6px;">🖼️</div>
-                    <strong>Kies hieronder een beeld op de lichtbak</strong>
-                    <div style="font-size:13px;margin-top:4px;color:#94A3B8;">Beoordeel zelf het beeld en de gebruiksafspraak voordat je goedkeurt.</div>
+              <div class="crop-stage ${state.loupeOn ? 'loupe-active' : ''}" id="g2-crop-stage">
+                ${KDSvg.photoSvg(photo.id)}
+                ${!state.loupeOn ? `
+                  <div class="crop-frame" id="g2-crop-frame" tabindex="0" role="slider" aria-label="Uitsnedekader verplaatsen met pijltjestoetsen of slepen" aria-valuetext="Horizontaal ${Math.round(state.cropX)} procent, verticaal ${Math.round(state.cropY)} procent" style="left:${state.cropX}%;top:${state.cropY}%;width:${d.w}%;height:${d.h}%;">
+                    <span class="crop-frame-label">${state.ratio} · ${compGood ? '✓ Gecentreerd' : 'Schuif op onderwerp'}</span>
                   </div>
-                </div>
-              `}
+                ` : ''}
+                ${isBlockedShown ? `
+                  <div class="crop-blocked-stamp" role="alert">
+                    <span style="font-size:28px;">⛔</span>
+                    <span style="font-size:15px;">GEBLOKKEERD VOLGENS GEBRUIKSAFSPRAAK</span>
+                    <span style="font-size:13px;font-weight:500;max-width:420px;">${KDApp.esc(photo.blockReason)}</span>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="crop-controls">
+                <span style="font-size:13px;color:#CBD5E1;font-weight:600;">Cropkader:</span>
+                <button type="button" class="btn btn-sm btn-ghost-dark" id="g2-left" aria-label="Kader naar links">←</button>
+                <button type="button" class="btn btn-sm btn-ghost-dark" id="g2-up" aria-label="Kader omhoog">↑</button>
+                <button type="button" class="btn btn-sm btn-ghost-dark" id="g2-down" aria-label="Kader omlaag">↓</button>
+                <button type="button" class="btn btn-sm btn-ghost-dark" id="g2-right" aria-label="Kader naar rechts">→</button>
+                <label style="font-size:13px;color:#CBD5E1;font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-left:auto;">
+                  Zoom:
+                  <input type="range" id="g2-zoom" min="100" max="150" step="5" value="${state.zoom}" style="width:110px;">
+                  <span>${state.zoom}%</span>
+                </label>
+              </div>
             </div>
 
             <div class="card">
-              <h2 style="margin:0 0 8px;font-size:16px;">Lichtbak · Vier beschikbare redactiebeelden</h2>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                <h2 style="margin:0;font-size:16px;">🖼️ Lichtbak · Inspecteer &amp; vervang beeld (${state.photosOrder.length} opties)</h2>
+                <span class="badge">${isDraftInitial ? 'Huidig: conceptbeeld' : 'Huidig: ' + KDApp.esc(photo.fileName)}</span>
+              </div>
               <div class="thumb-grid">
                 ${state.photosOrder.map(function (p, i) {
                   const active = p.id === state.selectedPhotoId;
                   const rTag = state.rejectTags[p.id];
+                  const isDraft = p.id === v.initialDraftPhotoId;
                   return `
                     <button type="button" class="thumb-btn ${active ? 'active' : ''}" data-photo-pick="${p.id}" aria-pressed="${active}">
                       <div class="thumb-svg-box">${KDSvg.photoSvg(p.id)}</div>
                       <strong style="font-size:13px;">Beeld ${i + 1}: ${KDApp.esc(p.title)}</strong>
                       <span style="font-size:12px;color:var(--muted);">${KDApp.esc(p.fileName)} · ${KDApp.esc(p.res)}</span>
-                      ${rTag ? `<span class="reject-tag">🏷️ Afgewezen: ${KDApp.esc(rTag)}</span>` : ''}
+                      <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                        ${isDraft ? '<span class="badge" style="font-size:11px;padding:1px 6px;">Conceptbeeld</span>' : ''}
+                        ${state.rightsChecked[p.id] ? '<span class="badge badge-ok" style="font-size:11px;padding:1px 6px;">✓ Rechten gecheckt</span>' : ''}
+                        ${rTag ? `<span class="reject-tag">🏷️ Afgewezen: ${KDApp.esc(rTag)}</span>` : ''}
+                      </div>
                     </button>
                   `;
                 }).join('')}
               </div>
 
-              ${photo ? `
-                <div class="card-subtle" style="margin-top:12px;">
-                  <div style="font-weight:700;font-size:14px;margin-bottom:3px;">📄 Gebruiksafspraak — ${KDApp.esc(photo.fileName)} (${KDApp.esc(photo.title)})</div>
-                  <div style="font-size:13px;margin-bottom:3px;"><strong>Resolutie:</strong> ${KDApp.esc(photo.res)} · <strong>Personen:</strong> ${KDApp.esc(photo.persons)}</div>
-                  <div style="font-size:13px;margin-bottom:8px;">${KDApp.esc(photo.agreement)}</div>
-                  <div class="thumb-tag-row">
-                    <span style="font-size:12px;font-weight:700;color:var(--muted);margin-right:4px;">Optioneel afwijslabel:</span>
-                    ${REJECT_REASONS.map(function (reason) {
-                      const on = state.rejectTags[photo.id] === reason;
-                      return `<button type="button" class="btn btn-sm ${on ? 'btn-active' : ''}" data-reject-tag="${KDApp.esc(reason)}" style="min-height:30px;padding:2px 8px;font-size:12px;">${on ? '✓ ' : '🏷️ '}${KDApp.esc(reason)}</button>`;
-                    }).join('')}
-                  </div>
+              <div class="card-subtle" style="margin-top:12px;">
+                <div style="font-weight:700;font-size:14px;margin-bottom:4px;">📄 Herkomst &amp; gebruiksrecht — ${KDApp.esc(photo.fileName)} (${KDApp.esc(photo.title)})</div>
+                <div style="font-size:13px;margin-bottom:3px;"><strong>Herkomst:</strong> ${KDApp.esc(photo.origin)}</div>
+                <div style="font-size:13px;margin-bottom:3px;"><strong>Resolutie:</strong> ${KDApp.esc(photo.res)} · <strong>Personen:</strong> ${KDApp.esc(photo.persons)}</div>
+                <div style="font-size:13px;margin-bottom:10px;"><strong>Gebruiksrecht:</strong> ${KDApp.esc(photo.agreement)}</div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:8px;border-top:1px solid var(--border);">
+                  <label style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;cursor:pointer;">
+                    <input type="checkbox" id="g2-rights-chk" ${rightsDone ? 'checked' : ''} style="width:18px;height:18px;">
+                    Herkomst &amp; gebruiksrecht gecontroleerd voor ${KDApp.esc(v.targetPlatform)}
+                  </label>
                 </div>
-              ` : ''}
+
+                <div class="thumb-tag-row" style="margin-top:8px;">
+                  <span style="font-size:12px;font-weight:700;color:var(--muted);margin-right:4px;">Ongeschikt? Markeer reden &amp; vervang:</span>
+                  ${REJECT_REASONS.map(function (reason) {
+                    const on = state.rejectTags[photo.id] === reason;
+                    return `<button type="button" class="btn btn-sm ${on ? 'btn-active' : ''}" data-reject-tag="${KDApp.esc(reason)}" style="min-height:30px;padding:2px 8px;font-size:12px;">${on ? '✓ ' : '🏷️ '}${KDApp.esc(reason)}</button>`;
+                  }).join('')}
+                </div>
+              </div>
             </div>
           </div>
 
-          <aside class="workplace-side" aria-label="Opdracht, credit en preview">
+          <aside class="workplace-side" aria-label="Artikelpagina-preview, credit en voortgang">
             <div class="card">
-              <h2 style="margin:0 0 6px;font-size:15px;">Praktijkopdracht</h2>
-              <p style="margin:0 0 10px;font-size:13px;">${KDApp.esc(v.briefing)}</p>
-              <div class="safety-strip" role="note">
-                <span aria-hidden="true">🛡️</span>
-                <div><strong>Rechtenregel:</strong> Beoordeel zelf de gebruiksafspraak; een onrechtmatig beeld wordt bij goedkeuren geblokkeerd.</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                <h2 style="margin:0;font-size:15px;">📰 Live artikelpagina-preview</h2>
+                <span class="badge ${state.completed ? 'badge-ok' : (isBlockedShown ? 'badge-stop' : '')}">${pageStatus}</span>
+              </div>
+              <div class="news-preview">
+                <div class="news-preview-masthead">
+                  <span>NOORD LOKAAL · ${KDApp.esc(v.articleKicker)}</span>
+                  <span>${KDApp.esc(state.ratio)}</span>
+                </div>
+                <div class="news-preview-body">
+                  <h3 class="news-preview-headline" style="font-size:16px;margin-bottom:8px;">${KDApp.esc(v.articleHeadline)}</h3>
+                  <div style="text-align:center;margin-bottom:6px;">
+                    <div id="g2-page-crop" style="display:inline-block;width:${state.ratio === '4:5' ? '156px' : '100%'};max-width:100%;aspect-ratio:${state.ratio.replace(':', '/')};overflow:hidden;border-radius:5px;border:1px solid #CBD5E1;position:relative;background:#0F172A;">
+                      ${croppedPreviewSvg(photo.id, d)}
+                      ${isBlockedShown ? '<div style="position:absolute;inset:0;background:rgba(127,29,29,0.78);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;padding:6px;text-align:center;">⛔ GEBLOKKEERD · VERVANG BEELD</div>' : ''}
+                    </div>
+                  </div>
+                  <div id="g2-preview-credit" style="font-size:11px;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--border);">
+                    ${state.credit.trim() ? KDApp.esc(state.credit.trim()) : '<em>Nog geen fotocredit ingevuld</em>'}
+                  </div>
+                  <div class="page-article-cols">
+                    <div>${KDApp.esc(v.articleCol1)}</div>
+                    <div>${KDApp.esc(v.articleCol2)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 style="margin:0 0 8px;font-size:15px;">Credit &amp; alt-tekst invullen</h2>
+              <div style="margin-bottom:8px;">
+                <label class="field-label" for="g2-credit">Fotocredit (conform gebruiksafspraak)</label>
+                <input type="text" class="text-input" id="g2-credit" value="${KDApp.esc(state.credit)}" placeholder="Vul fotograaf in volgens gebruiksafspraak" autocomplete="off">
+              </div>
+              <div style="margin-bottom:10px;">
+                <label class="field-label" for="g2-alt">Alt-tekst (korte feitelijke beschrijving)</label>
+                <input type="text" class="text-input" id="g2-alt" value="${KDApp.esc(state.altText)}" placeholder="Beschrijf kort wat er in beeld te zien is" autocomplete="off">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <button type="button" class="btn btn-primary" id="g2-check-btn" ${isBlockedShown ? 'disabled' : ''}>Beeld goedkeuren voor pagina</button>
+                <button type="button" class="btn btn-sm" id="g2-trial-btn">🧪 Proefcheck (telt niet mee)</button>
               </div>
             </div>
 
@@ -2477,51 +2768,20 @@ window.KDGame2 = (function () {
               <ul class="checklist">
                 <li class="${isBlockedShown ? 'chk-stop' : (state.completed ? 'chk-done' : '')}">
                   <span>${isBlockedShown ? '⛔' : (state.completed ? '✓' : '1.')}</span>
-                  <span>Vrijgegeven beeld kiezen op lichtbak</span>
+                  <span>Herkomst &amp; gebruiksrecht toetsen; ongeschikt beeld vervangen</span>
                 </li>
                 <li class="${state.completed ? 'chk-done' : ''}">
                   <span>${state.completed ? '✓' : '2.'}</span>
-                  <span>Zoeker op formaat ${KDApp.esc(v.targetRatio)} scherp kadreren</span>
+                  <span>Cropkader op ${KDApp.esc(v.targetRatio)} centreren op het onderwerp</span>
                 </li>
                 <li class="${state.completed ? 'chk-done' : ''}">
                   <span>${state.completed ? '✓' : '3.'}</span>
-                  <span>Fotocredit &amp; alt-tekst invullen</span>
+                  <span>Fotocredit &amp; alt-tekst invullen en resultaat bekijken</span>
                 </li>
               </ul>
-            </div>
-
-            <div class="card">
-              <h2 style="margin:0 0 8px;font-size:15px;">Credit, alt-tekst &amp; live preview</h2>
-              <div style="margin-bottom:8px;">
-                <label class="field-label" for="g2-credit">Fotocredit (conform gebruiksafspraak)</label>
-                <input type="text" class="text-input" id="g2-credit" value="${KDApp.esc(state.credit)}" placeholder="Vul fotograaf in volgens gebruiksafspraak" autocomplete="off">
-              </div>
-              <div style="margin-bottom:10px;">
-                <label class="field-label" for="g2-alt">Alt-tekst (korte feitelijke beschrijving)</label>
-                <input type="text" class="text-input" id="g2-alt" value="${KDApp.esc(state.altText)}" placeholder="Beschrijf kort wat er in beeld te zien is" autocomplete="off">
-              </div>
-
-              ${photo ? `
-                <div class="news-preview" style="margin-bottom:10px;">
-                  <div class="news-preview-masthead">
-                    <span>NOORD LOKAAL · PREVIEW</span>
-                    <span>${KDApp.esc(state.ratio)}</span>
-                  </div>
-                  <div style="padding:10px;background:#F8FAFC;text-align:center;">
-                    <div style="display:inline-block;width:${state.ratio === '4:5' ? '148px' : '100%'};max-width:100%;aspect-ratio:${state.ratio.replace(':', '/')};overflow:hidden;border-radius:4px;border:1px solid #CBD5E1;position:relative;">
-                      ${croppedPreviewSvg(photo.id, d)}
-                      ${isBlockedShown ? '<div style="position:absolute;inset:0;background:rgba(127,29,29,0.75);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;padding:6px;">⛔ GEBLOKKEERD</div>' : ''}
-                    </div>
-                    <div id="g2-preview-credit" style="font-size:12px;color:var(--muted);margin-top:6px;text-align:left;">
-                      ${state.credit.trim() ? KDApp.esc(state.credit.trim()) : '<em>Nog geen fotocredit ingevuld</em>'}
-                    </div>
-                  </div>
-                </div>
-              ` : ''}
-
-              <div style="display:flex;flex-direction:column;gap:8px;">
-                <button type="button" class="btn btn-primary" id="g2-check-btn" ${(!photo || isBlockedShown) ? 'disabled' : ''}>Beeld goedkeuren voor publicatie</button>
-                <button type="button" class="btn btn-sm" id="g2-trial-btn">🧪 Proefcheck (telt niet mee)</button>
+              <div class="safety-strip" role="note" style="margin-top:8px;">
+                <span aria-hidden="true">🛡️</span>
+                <div><strong>Rechtenregel:</strong> Elk beeld zonder geldige gebruiksafspraak voor ${KDApp.esc(v.targetPlatform)} wordt bij goedkeuren geblokkeerd.</div>
               </div>
             </div>
           </aside>
@@ -2533,36 +2793,59 @@ window.KDGame2 = (function () {
       container.querySelector('#g2-reset-btn').addEventListener('click', function () { KDApp.playTone('click'); initVariant(variantIdx + 1); });
       container.querySelector('#g2-hint-btn').addEventListener('click', function () {
         let msg;
-        if (!photo || !photo.allowed) msg = 'Lees per foto de gebruiksafspraak: kies de eigen redactiefoto die expliciet is vrijgegeven voor ' + v.targetPlatform + ' zonder watermerk of herkenbare minderjarigen.';
-        else if (state.ratio !== v.targetRatio) msg = 'Stel het zoekerformaat boven het beeld in op ' + v.targetRatio + '.';
+        if (!photo.allowed) msg = 'Lees herkomst en gebruiksrecht per beeld: kies de eigen redactiefoto die expliciet is vrijgegeven voor ' + v.targetPlatform + ' zonder watermerk of herkenbare minderjarigen.';
+        else if (!state.rightsChecked[photo.id]) msg = 'Vink onder het gebruiksrecht aan dat je herkomst en gebruiksrecht hebt gecontroleerd.';
+        else if (state.ratio !== v.targetRatio) msg = 'Stel het formaat boven de lichtbak in op ' + v.targetRatio + '.';
         else if (!compGood) msg = 'Schuif het uitsnedekader (met pijltjes of slepen) zodat het hoofdonderwerp midden in het 3×3-raster valt.';
         else if (!photo.expectedCredit.test(state.credit.trim())) msg = 'Neem de fotograafnaam uit de gebruiksafspraak over, bijvoorbeeld: ' + photo.creditExample;
-        else msg = 'Beschrijf in de alt-tekst kort en feitelijk wat te zien is (zonder "foto van").';
+        else msg = 'Beschrijf in de alt-tekst kort en feitelijk wat te zien is (min. 12 tekens, zonder "foto van").';
         state.statusBanner = { tone: 'tone-info', icon: '💡', html: '<strong>Hint:</strong> ' + KDApp.esc(msg) };
         KDApp.playTone('click'); render();
       });
 
       container.querySelectorAll('[data-photo-pick]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          state.selectedPhotoId = btn.getAttribute('data-photo-pick');
+          const pickedId = btn.getAttribute('data-photo-pick');
+          state.selectedPhotoId = pickedId;
+          if (pickedId !== v.initialDraftPhotoId) state.hasReplacedDraft = true;
           state.loupeOn = false;
-          // Geen direct groen/rood oordeel bij aanklikken! Student onderzoekt zelf.
           if (state.blockedPhotoId !== state.selectedPhotoId) {
-            state.statusBanner = { tone: 'tone-info', icon: '🔍', html: '<strong>Beeld op lichtbak geopend.</strong> Lees de gebruiksafspraak, gebruik eventueel de inspectie-loep en keur alleen een vrijgegeven beeld goed.' };
+            state.statusBanner = {
+              tone: 'tone-info',
+              icon: '🔍',
+              html: '<strong>Beeld op lichtbak &amp; artikelpagina bijgewerkt.</strong> Controleer herkomst, gebruiksrecht en uitsnede voordat je goedkeurt.'
+            };
           }
           KDApp.playTone('click');
           render();
         });
       });
 
-      const loupeBtn = container.querySelector('#g2-loupe-btn');
-      if (loupeBtn) loupeBtn.addEventListener('click', function () { state.loupeOn = !state.loupeOn; KDApp.playTone('click'); render(); });
+      const rightsChk = container.querySelector('#g2-rights-chk');
+      if (rightsChk) {
+        rightsChk.addEventListener('change', function (e) {
+          state.rightsChecked[photo.id] = e.target.checked;
+          if (e.target.checked) delete state.rejectTags[photo.id];
+          KDApp.playTone('click');
+          render();
+        });
+      }
+
+      container.querySelector('#g2-loupe-btn').addEventListener('click', function () { state.loupeOn = !state.loupeOn; KDApp.playTone('click'); render(); });
 
       container.querySelectorAll('[data-reject-tag]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          if (!photo) return;
           const r = btn.getAttribute('data-reject-tag');
-          state.rejectTags[photo.id] = state.rejectTags[photo.id] === r ? '' : r;
+          const next = state.rejectTags[photo.id] === r ? '' : r;
+          state.rejectTags[photo.id] = next;
+          if (next) {
+            state.rightsChecked[photo.id] = false;
+            state.statusBanner = {
+              tone: 'tone-warn',
+              icon: '🏷️',
+              html: '<strong>Beeld gemarkeerd als ongeschikt (' + KDApp.esc(next) + ').</strong> Kies een ander beeld op de lichtbak om het op de artikelpagina te vervangen.'
+            };
+          }
           KDApp.playTone('click'); render();
         });
       });
@@ -2572,11 +2855,11 @@ window.KDGame2 = (function () {
       });
 
       function moveCrop(dx, dy) { state.cropX += dx; state.cropY += dy; clampCrop(); render(); }
-      const bl = container.querySelector('#g2-left'); if (bl) bl.addEventListener('click', function () { moveCrop(-6, 0); });
-      const br = container.querySelector('#g2-right'); if (br) br.addEventListener('click', function () { moveCrop(6, 0); });
-      const bu = container.querySelector('#g2-up'); if (bu) bu.addEventListener('click', function () { moveCrop(0, -6); });
-      const bd = container.querySelector('#g2-down'); if (bd) bd.addEventListener('click', function () { moveCrop(0, 6); });
-      const bz = container.querySelector('#g2-zoom'); if (bz) bz.addEventListener('input', function (e) { state.zoom = Number(e.target.value); render(); });
+      container.querySelector('#g2-left').addEventListener('click', function () { moveCrop(-6, 0); });
+      container.querySelector('#g2-right').addEventListener('click', function () { moveCrop(6, 0); });
+      container.querySelector('#g2-up').addEventListener('click', function () { moveCrop(0, -6); });
+      container.querySelector('#g2-down').addEventListener('click', function () { moveCrop(0, 6); });
+      container.querySelector('#g2-zoom').addEventListener('input', function (e) { state.zoom = Number(e.target.value); render(); });
 
       const frame = container.querySelector('#g2-crop-frame');
       const stage = container.querySelector('#g2-crop-stage');

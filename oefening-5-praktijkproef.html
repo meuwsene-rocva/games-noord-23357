@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Praktijkproef · Nieuwsitem publicatieklaar — MBO College Noord · KD 23357</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ED1A3B'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='18' font-weight='bold' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E">
-  
-  
-  
   <style>
 /* MBO College Noord · KD 23357 Mediaredactie · v2 Oefenwerkplaats Huisstijl */
 :root {
@@ -1149,6 +1146,187 @@ label.field-label { display: block; font-size: 13px; font-weight: 700; margin-bo
   background: linear-gradient(90deg, #1E293B 0%, #1E293B 68%, #451A03 68%, #451A03 84%, #450A0A 84%, #450A0A 100%);
 }
 
+/* Ronde 3: Bronnentijdlijn, Feitennotitieblok, Mobiel/Krant-voorvertoning & Verschilstrook */
+.source-timeline {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.timeline-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  position: relative;
+  margin-top: 8px;
+}
+.timeline-node {
+  text-align: left;
+  background: var(--surface-subtle);
+  border: 2px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--brand-text);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.timeline-node:hover { border-color: var(--brand-text); }
+.timeline-node.node-active { border-color: #1D4ED8; background: #EFF6FF; }
+.timeline-node.node-flagged { border-color: var(--stop-border); background: #FEF2F2; }
+.timeline-time { font-size: 11px; font-weight: 800; color: #1E3A5F; text-transform: uppercase; letter-spacing: 0.03em; }
+.timeline-label { font-size: 12px; font-weight: 700; line-height: 1.25; }
+
+.fact-notepad {
+  background: repeating-linear-gradient(#FFFDF7 0px, #FFFDF7 31px, #EAE2CF 32px);
+  border: 1px solid #DDD2B8;
+  border-left: 4px solid #D97706;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.fact-row-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.preview-toggle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.preview-tabs {
+  display: inline-flex;
+  background: #E2E8F0;
+  border-radius: 7px;
+  padding: 3px;
+  gap: 3px;
+}
+.preview-tab-btn {
+  min-height: 32px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--brand-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.preview-tab-btn.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.phone-frame {
+  max-width: 310px;
+  margin: 0 auto;
+  background: #0F172A;
+  border-radius: 22px;
+  padding: 10px 9px 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+}
+.phone-notch {
+  width: 74px;
+  height: 6px;
+  background: #334155;
+  border-radius: 999px;
+  margin: 0 auto 8px;
+}
+.phone-screen {
+  background: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.phone-push {
+  background: #F1F5F9;
+  border-bottom: 1px solid #CBD5E1;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: #1E293B;
+}
+
+.newspaper-frame {
+  background: #FCFBF7;
+  border: 1px solid #C8C0AE;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.newspaper-head {
+  border-bottom: 3px double #1E293B;
+  padding: 8px 12px 6px;
+  text-align: center;
+  background: #F5F1E6;
+}
+.newspaper-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0F172A;
+}
+.newspaper-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #475569;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+.newspaper-hl {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0F172A;
+  margin: 0 0 8px;
+}
+
+.diff-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  margin-top: 8px;
+}
+
+.page-article-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.doc-type-bar .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 920px) {
+  .timeline-rail, .fact-row-link { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .timeline-rail, .fact-row-link, .page-article-cols { grid-template-columns: 1fr; }
+}
+
 /* Footer */
 .site-footer {
   max-width: 1220px;
@@ -2071,17 +2249,20 @@ window.KDSvg = (function () {
   };
 })();
 
-/* Praktijkproef 5 (v3): Examenwaardige eindredactiedesk — geen live deelscores tijdens maken,
-   3 varianten (A/B/C), volle NLE- en CMS-werkplek & oefencertificaat vanaf 80%
+/* Praktijkproef 5 (Ronde 3): Eén verbonden, zelf opgebouwd nieuwsitem met continue live voorvertoning,
+   strikte blokkades voor onbevestigde feiten en ontbrekende rechten, NUL antwoordhints,
+   3 varianten (A/B/C) en oefencertificaat vanaf 80%
    (B1-K1-W3 p. 8, B1-K2-W1/W4/W5 p. 10–12, B1-K3-W1 p. 13) */
 window.KDGame5 = (function () {
   const VARIANTS = [
     {
       id: 'A',
       label: 'Variant A · Waterland-Zuid (16:9)',
+      kicker: 'WIJKNIEUWS · WATERLAND-ZUID',
       caseName: 'Storing en herstel stadsverwarming Waterland-Zuid',
-      briefing: 'Zelfstandige praktijkproef (Variant A): doorloop alle vijf redactionele werkstations voor het lokale item over de warmtestoring in Waterland-Zuid (formaat 16:9). De eindscore en uitsplitsing verschijnen na het indienen in Stap 5 (certificaat vanaf 80% zonder blokkades).',
+      briefing: 'Zelfstandige praktijkproef (Variant A): bouw stap voor stap één publicatieklaar lokaal nieuwsitem op (formaat 16:9). Eindscore en uitsplitsing verschijnen na indienen in Stap 5 (certificaat vanaf 80% zonder blokkades).',
       targetRatio: '16:9', minDur: 26, maxDur: 36,
+      initialDraftPhotoId: 'warmte_radiator_stock',
       speakerName: 'Karim Haddad', speakerRole: 'Woordvoerder WarmteNet Noord',
       nameMatch: /karim\s+haddad|haddad/i, roleMatch: /woordvoerder|warmtenet/i,
       sources: [
@@ -2090,9 +2271,9 @@ window.KDGame5 = (function () {
         { id: 'gerucht', tag: 'BuurtChat', title: 'Bericht @NoordBewoner (fictief)', meta: 'Vandaag 12:55 · Besloten buurtchat', body: '“De hele wijk Noord zit minstens een week in de kou omdat de centrale is ontploft!!”', rights: 'Gebruiksafspraak: besloten chatgroep — geen toestemming voor overname.', reliable: false }
       ],
       facts: [
-        { id: 'woningen', label: 'Aantal getroffen woningen:', ph: 'Vul geverifieerd aantal in', check: function (v) { return /\b140\b|honderdveertig/i.test(v); } },
-        { id: 'oorzaak', label: 'Bevestigde oorzaak van de storing:', ph: 'Omschrijf oorzaak uit de bronnen', check: function (v) { return /lek|hoofdleiding|leiding/i.test(v); } },
-        { id: 'herstel', label: 'Verwacht hersteltijdstip:', ph: 'Vul tijdstip in (uu:mm)', check: function (v) { return /18[:.]?00|zes\s*uur|18\s*uur/i.test(v); } }
+        { id: 'woningen', label: 'Aantal getroffen woningen:', ph: 'Vul waarde in', check: function (v) { return /\b140\b|honderdveertig/i.test(v); } },
+        { id: 'oorzaak', label: 'Bevestigde oorzaak van de storing:', ph: 'Omschrijf oorzaak', check: function (v) { return /lek|hoofdleiding|leiding/i.test(v); } },
+        { id: 'herstel', label: 'Verwacht hersteltijdstip:', ph: 'uu:mm', check: function (v) { return /18[:.]?00|zes\s*uur|18\s*uur/i.test(v); } }
       ],
       photos: [
         { id: 'warmte_monteurs', fileName: 'IMG_7101.jpg', title: 'Afgezette straat met monteurs op afstand', res: '2400 × 1600 px', agreement: 'Fictieve gebruiksafspraak: Eigen redactiefoto (J. Lindeman) — vrij voor online nieuwssite mét credit “Foto: J. Lindeman / Redactie Noord”. Geen herkenbare personen.', allowed: true, creditMatch: /lindeman/i, altMatch: /monteur|straat|leiding|afzetting|werkzaamhed|stoom|warmte/i, blockReason: '' },
@@ -2112,7 +2293,7 @@ window.KDGame5 = (function () {
             { start: 13, end: 16, text: 'hebben alle 140 huishoudens weer warmte.”', isNoise: false },
             { start: 16, end: 18, text: '[verkeersgeluid]', isNoise: true }
           ],
-          distortionMsg: 'Als je het deel over het hersteltijdstip wegknipt, lijkt de storing al voorbij terwijl bewoners nog uren wachten.'
+          distortionMsg: 'Deze knip verandert de betekenis van het citaat.'
         },
         { id: 'broll', label: 'B-roll · Leidingherstel', scene: 'warmte_broll', color: '#6D28D9', rawDur: 12, initIn: 0, initOut: 12 }
       ],
@@ -2120,13 +2301,13 @@ window.KDGame5 = (function () {
       headlineSpec: {
         subjectLabel: 'Onderwerp en locatie uit de geverifieerde bron',
         subjectTerms: [/stadsverwarming/, /warmte/, /verwarming/, /waterland/, /rietland/, /hoofdleiding/, /lekkage/],
-        subjectMissingHint: 'Noem het onderwerp of de locatie uit de bronnen.',
+        subjectMissingHint: 'Kernonderwerp of locatie ontbreekt.',
         actionLabel: 'Feitelijke oorzaak of herstel benoemd',
         actionTerms: [/storing/, /lek/, /leiding/, /herstel/, /zonder\s+warmte/, /zonder\s+verwarming/, /gerepareerd/],
-        actionMissingHint: 'Benoem de lekkage, storing of het herstel.',
+        actionMissingHint: 'Feitelijke gebeurtenis of oorzaak ontbreekt.',
         scopeLabel: 'Juiste omvang of hersteltijd uit de bron',
         scopeTerms: [/140/, /honderdveertig/, /18[:.]?00/, /zes\s*uur/, /6\s*uur/, /vanavond/, /tijdelijk/],
-        scopeMissingHint: 'Maak de omvang of verwachte hersteltijd duidelijk.',
+        scopeMissingHint: 'Juiste omvang of hersteltijd ontbreekt.',
         forbiddenTerms: [
           { re: /week|weken|dagen/, label: 'week/dagen' }, { re: /heel\s+noord|hele\s+wijk/, label: 'heel Noord / hele wijk' },
           { re: /ontplof|explosie|centrale/, label: 'ontploffing centrale' }, { re: /ramp|chaos|schandaal|paniek/, label: 'sensatietaal' }
@@ -2158,9 +2339,11 @@ window.KDGame5 = (function () {
     {
       id: 'B',
       label: 'Variant B · Kadoelen-Oost (4:5)',
+      kicker: 'WIJKNIEUWS · KADOELEN-OOST',
       caseName: 'Storing en herstel stadsverwarming Kadoelen-Oost',
-      briefing: 'Zelfstandige praktijkproef (Variant B): doorloop alle vijf werkstations voor het item over de warmwaterstoring in Kadoelen-Oost (formaat 4:5). Eindscore en certificaat (≥ 80% zonder blokkades) verschijnen na indienen in Stap 5.',
+      briefing: 'Zelfstandige praktijkproef (Variant B): bouw stap voor stap één publicatieklaar lokaal nieuwsitem op (formaat 4:5). Eindscore en certificaat (≥ 80% zonder blokkades) verschijnen na indienen in Stap 5.',
       targetRatio: '4:5', minDur: 24, maxDur: 34,
+      initialDraftPhotoId: 'warmte_monteurs',
       speakerName: 'Lotte Verhoeven', speakerRole: 'Operationeel manager WarmteNet Noord',
       nameMatch: /lotte\s+verhoeven|verhoeven/i, roleMatch: /manager|operationeel|warmtenet/i,
       sources: [
@@ -2169,9 +2352,9 @@ window.KDGame5 = (function () {
         { id: 'gerucht', tag: 'BuurtChat', title: 'Bericht @KadoelenTip (fictief)', meta: 'Vandaag 13:05 · Besloten chat', body: '“Honderden gezinnen zitten dagenlang zonder stroom en gas in Kadoelen!!”', rights: 'Gebruiksafspraak: besloten chatgroep — geen toestemming voor overname.', reliable: false }
       ],
       facts: [
-        { id: 'woningen', label: 'Aantal getroffen woningen:', ph: 'Vul geverifieerd aantal in', check: function (v) { return /\b85\b|vijfentachtig/i.test(v); } },
-        { id: 'oorzaak', label: 'Bevestigde oorzaak van de storing:', ph: 'Omschrijf oorzaak uit de bronnen', check: function (v) { return /klep|regelklep/i.test(v); } },
-        { id: 'herstel', label: 'Verwacht hersteltijdstip:', ph: 'Vul tijdstip in (uu:mm)', check: function (v) { return /16[:.]?30|half\s*vijf/i.test(v); } }
+        { id: 'woningen', label: 'Aantal getroffen woningen:', ph: 'Vul waarde in', check: function (v) { return /\b85\b|vijfentachtig/i.test(v); } },
+        { id: 'oorzaak', label: 'Bevestigde oorzaak van de storing:', ph: 'Omschrijf oorzaak', check: function (v) { return /klep|regelklep/i.test(v); } },
+        { id: 'herstel', label: 'Verwacht hersteltijdstip:', ph: 'uu:mm', check: function (v) { return /16[:.]?30|half\s*vijf/i.test(v); } }
       ],
       photos: [
         { id: 'warmte_klep_detail', fileName: 'IMG_8201.jpg', title: 'Detail regelklep en drukmeter', res: '2400 × 1600 px', agreement: 'Fictieve gebruiksafspraak: Eigen redactiefoto (R. Koster) — vrij voor web en social mét credit “Foto: R. Koster / Redactie Noord”. Geen personen in beeld.', allowed: true, creditMatch: /koster/i, altMatch: /klep|regelklep|meter|drukmeter|leiding|warmte/i, blockReason: '' },
@@ -2191,7 +2374,7 @@ window.KDGame5 = (function () {
             { start: 13, end: 16, text: 'voordat het water overal weer warm is.”', isNoise: false },
             { start: 16, end: 18, text: '[storingstoon]', isNoise: true }
           ],
-          distortionMsg: 'Zonder de wachttijd lijkt het alsof het water direct weer warm is.'
+          distortionMsg: 'Deze knip verandert de betekenis van het citaat.'
         },
         { id: 'broll', label: 'B-roll · Regelklep', scene: 'warmte_broll', color: '#6D28D9', rawDur: 12, initIn: 0, initOut: 12 }
       ],
@@ -2199,13 +2382,13 @@ window.KDGame5 = (function () {
       headlineSpec: {
         subjectLabel: 'Onderwerp en locatie uit de geverifieerde bron',
         subjectTerms: [/warm\s*water/, /stadsverwarming/, /warmte/, /kadoelen/, /binnenweg/, /regelklep/, /klep/],
-        subjectMissingHint: 'Noem het onderwerp of de locatie uit de bronnen.',
+        subjectMissingHint: 'Kernonderwerp of locatie ontbreekt.',
         actionLabel: 'Feitelijke oorzaak of herstel benoemd',
         actionTerms: [/storing/, /defect/, /klep/, /herstel/, /vervang/, /zonder\s+warm/],
-        actionMissingHint: 'Benoem de defecte regelklep, storing of het herstel.',
+        actionMissingHint: 'Feitelijke gebeurtenis of oorzaak ontbreekt.',
         scopeLabel: 'Juiste omvang of hersteltijd uit de bron',
         scopeTerms: [/\b85\b/, /vijfentachtig/, /16[:.]?30/, /half\s*vijf/, /\b4\s*uur\b/, /vier\s*uur/, /tijdelijk/],
-        scopeMissingHint: 'Vermeld de omvang of verwachte hersteltijd.',
+        scopeMissingHint: 'Juiste omvang of hersteltijd ontbreekt.',
         forbiddenTerms: [
           { re: /dagen|weken/, label: 'dagenlang' }, { re: /honderden/, label: 'honderden gezinnen' },
           { re: /stroom|gas/, label: 'stroom en gas (onjuist)' }, { re: /chaos|ramp|schandaal/, label: 'sensatietaal' }
@@ -2237,9 +2420,11 @@ window.KDGame5 = (function () {
     {
       id: 'C',
       label: 'Variant C · Noorderkanaalbrug (16:9)',
+      kicker: 'VERKEER · NOORDERKANAALBRUG',
       caseName: 'Tijdelijke brugstoring Noorderkanaalbrug',
-      briefing: 'Zelfstandige praktijkproef (Variant C): doorloop alle vijf werkstations voor het lokale item over de tijdelijke brugstoring bij de Noorderkanaalbrug (formaat 16:9). Eindscore en certificaat (≥ 80% zonder blokkades) verschijnen na indienen in Stap 5.',
+      briefing: 'Zelfstandige praktijkproef (Variant C): bouw stap voor stap één publicatieklaar lokaal nieuwsitem op (formaat 16:9). Eindscore en certificaat (≥ 80% zonder blokkades) verschijnen na indienen in Stap 5.',
       targetRatio: '16:9', minDur: 24, maxDur: 34,
+      initialDraftPhotoId: 'warmte_klep_detail',
       speakerName: 'Jeroen van Dijk', speakerRole: 'Brugbeheerder Dienst Infrastructuur',
       nameMatch: /jeroen\s+van\s+dijk|van\s+dijk/i, roleMatch: /brugbeheerder|infrastructuur/i,
       sources: [
@@ -2248,9 +2433,9 @@ window.KDGame5 = (function () {
         { id: 'gerucht', tag: 'WijkApp', title: 'Bericht @FietsForens (fictief)', meta: 'Vandaag 11:45 · Besloten groep', body: '“De hele brug is ingestort en heel Noord blijft de hele week afgesloten voor al het verkeer!!”', rights: 'Gebruiksafspraak: besloten buurtgroep — geen toestemming voor overname.', reliable: false }
       ],
       facts: [
-        { id: 'duur', label: 'Verwachte duur van de stremming:', ph: 'Vul geverifieerde duur in', check: function (v) { return /\b3\b|drie/i.test(v); } },
-        { id: 'oorzaak', label: 'Bevestigde oorzaak van de storing:', ph: 'Omschrijf oorzaak uit de bronnen', check: function (v) { return /sensor|hydraul/i.test(v); } },
-        { id: 'herstel', label: 'Verwacht hersteltijdstip:', ph: 'Vul tijdstip in (uu:mm)', check: function (v) { return /15[:.]?00|drie\s*uur|15\s*uur/i.test(v); } }
+        { id: 'duur', label: 'Verwachte duur van de stremming:', ph: 'Vul waarde in', check: function (v) { return /\b3\b|drie/i.test(v); } },
+        { id: 'oorzaak', label: 'Bevestigde oorzaak van de storing:', ph: 'Omschrijf oorzaak', check: function (v) { return /sensor|hydraul/i.test(v); } },
+        { id: 'herstel', label: 'Verwacht hersteltijdstip:', ph: 'uu:mm', check: function (v) { return /15[:.]?00|drie\s*uur|15\s*uur/i.test(v); } }
       ],
       photos: [
         { id: 'brug_monteurs', fileName: 'IMG_9301.jpg', title: 'Openstaande brug met verkeersregelaar op afstand', res: '2400 × 1600 px', agreement: 'Fictieve gebruiksafspraak: Eigen redactiefoto (A. Bakker) — vrij voor online nieuwssite mét credit “Foto: A. Bakker / Redactie Noord”. Geen herkenbare personen.', allowed: true, creditMatch: /bakker/i, altMatch: /brug|noorderkanaal|omleiding|monteur|slagboom|kanaal/i, blockReason: '' },
@@ -2270,7 +2455,7 @@ window.KDGame5 = (function () {
             { start: 13, end: 16, text: 'naar verwachting tot drie uur vanmiddag.”', isNoise: false },
             { start: 16, end: 18, text: '[claxon]', isNoise: true }
           ],
-          distortionMsg: 'Zonder het vervolg lijkt de brug direct open, terwijl herstel tot 15:00 uur duurt.'
+          distortionMsg: 'Deze knip verandert de betekenis van het citaat.'
         },
         { id: 'broll', label: 'B-roll · Schakelkast', scene: 'brug_broll', color: '#6D28D9', rawDur: 12, initIn: 0, initOut: 12 }
       ],
@@ -2278,13 +2463,13 @@ window.KDGame5 = (function () {
       headlineSpec: {
         subjectLabel: 'Onderwerp en locatie uit de geverifieerde bron',
         subjectTerms: [/noorderkanaalbrug/, /noorderkanaal/, /brug/],
-        subjectMissingHint: 'Noem de Noorderkanaalbrug of de brug.',
+        subjectMissingHint: 'Kernonderwerp of locatie ontbreekt.',
         actionLabel: 'Feitelijke oorzaak of stremming benoemd',
         actionTerms: [/storing/, /sensor/, /hydraul/, /gestremd/, /stremming/, /omleiding/, /dicht/],
-        actionMissingHint: 'Benoem de sensorstoring, stremming of omleiding.',
+        actionMissingHint: 'Feitelijke gebeurtenis of oorzaak ontbreekt.',
         scopeLabel: 'Juiste omvang of hersteltijd uit de bron',
         scopeTerms: [/\b3\s*uur\b/, /drie\s*uur/, /15[:.]?00/, /tijdelijk/, /600\s*meter/, /sluisbrug/],
-        scopeMissingHint: 'Vermeld de tijdelijke duur (3 uur / tot 15:00 uur).',
+        scopeMissingHint: 'Juiste omvang of hersteltijd ontbreekt.',
         forbiddenTerms: [
           { re: /ingestort|instort/, label: 'ingestort' }, { re: /week|weken|dagen/, label: 'week/dagen' },
           { re: /heel\s+noord|afgesloten/, label: 'heel Noord afgesloten' }, { re: /noodtoestand|chaos|ramp/, label: 'sensatietaal' }
@@ -2340,17 +2525,20 @@ window.KDGame5 = (function () {
       const v = VARIANTS[variantIdx];
       const trims = {};
       v.clips.forEach(function (c) { trims[c.id] = { inPt: c.initIn, outPt: c.initOut }; });
+      const draftPhoto = v.photos.find(function (p) { return p.id === v.initialDraftPhotoId; }) || v.photos[0];
 
       state = {
         variant: v,
         step: 1,
         showHelp: false,
+        previewMode: 'web', // 'web' | 'mobiel'
         trialMsg: '',
         sourcesOrder: KDApp.shuffle(v.sources, variantIdx + 2),
         selectedSources: {},
         factInputs: {},
         photosOrder: KDApp.shuffle(v.photos, variantIdx + 4),
-        selectedPhotoId: null,
+        selectedPhotoId: draftPhoto.id, // Geen leeg beeldvak: start met voorlopig ongeschikt conceptbeeld
+        photoTouched: false,
         loupeOn: false,
         ratio: '1:1',
         cropX: 16, cropY: 10, zoom: 110,
@@ -2402,7 +2590,7 @@ window.KDGame5 = (function () {
     function stepFilledStatus() {
       const v = state.variant;
       const s1Done = Object.values(state.selectedSources).some(Boolean) && v.facts.every(function (f) { return (state.factInputs[f.id] || '').trim().length > 0; });
-      const s2Done = Boolean(state.selectedPhotoId) && state.credit.trim().length > 2 && state.altText.trim().length > 5;
+      const s2Done = state.photoTouched && state.credit.trim().length > 2 && state.altText.trim().length > 5;
       const s3Done = state.ltName.trim().length > 2 && state.ltRole.trim().length > 2;
       const s4Done = state.headline.trim() !== v.misleadingHeadline.trim() && state.headline.trim().length >= 15;
       const s5Done = Boolean(state.exportFormat) && state.attribution.trim().length > 2 && state.confirmChecks.facts && state.confirmChecks.rights && state.confirmChecks.simulation;
@@ -2416,6 +2604,7 @@ window.KDGame5 = (function () {
       const hasBadSrc = selSrc.some(function (s) { return !s.reliable; });
       const goodSrcCount = selSrc.filter(function (s) { return s.reliable; }).length;
       const factsOkCount = v.facts.filter(function (f) { return f.check((state.factInputs[f.id] || '').trim()); }).length;
+      const factsUnconfirmed = goodSrcCount === 0 || factsOkCount < v.facts.length;
       let s1 = 0;
       if (!hasBadSrc) {
         if (goodSrcCount === 2) s1 += 8;
@@ -2424,13 +2613,14 @@ window.KDGame5 = (function () {
       }
 
       // Stap 2 (20 pt)
-      const photo = state.selectedPhotoId ? state.photosOrder.find(function (p) { return p.id === state.selectedPhotoId; }) : null;
+      const photo = state.photosOrder.find(function (p) { return p.id === state.selectedPhotoId; }) || null;
       const photoBlocked = !photo || !photo.allowed;
+      const creditOk = Boolean(!photoBlocked && photo.creditMatch.test(state.credit.trim()));
       let s2 = 0;
       if (!photoBlocked) {
         s2 += 8;
         if (state.ratio === v.targetRatio) s2 += 4;
-        if (photo.creditMatch.test(state.credit.trim())) s2 += 4;
+        if (creditOk) s2 += 4;
         const alt = state.altText.trim();
         if (alt.length >= 10 && !/^foto van/i.test(alt) && photo.altMatch.test(alt)) s2 += 4;
       }
@@ -2476,12 +2666,16 @@ window.KDGame5 = (function () {
       if (attrOk) s5 += 6;
       if (confOk) s5 += 6;
 
+      // Strikte redactionele en rechtenblokkades (onbevestigde feiten + ontbrekende rechten + montage/kop-risico's)
       const criticalBlocks = [];
-      if (hasBadSrc) criticalBlocks.push({ step: 1, msg: 'Stap 1: Onbevestigde bron is nog geselecteerd.' });
-      if (photoBlocked) criticalBlocks.push({ step: 2, msg: 'Stap 2: ' + (photo ? photo.blockReason : 'Nog geen vrijgegeven beeld geselecteerd op de lichtbak.') });
-      if (quoteDistorted) criticalBlocks.push({ step: 3, msg: 'Stap 3: Citaatverdraaiing in de interview-knip.' });
-      if (clipping) criticalBlocks.push({ step: 3, msg: 'Stap 3: Audioclipping (> 0 dB) op A1 Spraak.' });
-      if (headEval.hasMisleading) criticalBlocks.push({ step: 4, msg: 'Stap 4: Misleidende of sensatiebeluste term in de kop.' });
+      if (hasBadSrc) criticalBlocks.push({ step: 1, msg: 'Stap 1 · Onbevestigde bron: een niet-geverifieerde bron met overnameverbod is geselecteerd.' });
+      if (factsUnconfirmed) criticalBlocks.push({ step: 1, msg: 'Stap 1 · Onbevestigde feiten: niet alle kernfeiten zijn bevestigd vanuit de primaire bronnen.' });
+      if (photoBlocked) criticalBlocks.push({ step: 2, msg: 'Stap 2 · Ontbrekende beeldrechten: ' + (photo ? photo.blockReason : 'geen vrijgegeven beeld gekozen.') });
+      if (!photoBlocked && !creditOk) criticalBlocks.push({ step: 2, msg: 'Stap 2 · Ontbrekende fotocredit volgens de gebruiksafspraak.' });
+      if (quoteDistorted) criticalBlocks.push({ step: 3, msg: 'Stap 3 · Citaatverdraaiing in de interview-knip.' });
+      if (clipping) criticalBlocks.push({ step: 3, msg: 'Stap 3 · Audioclipping (> 0 dB) op A1 Spraak.' });
+      if (headEval.hasMisleading) criticalBlocks.push({ step: 4, msg: 'Stap 4 · Misleidende of sensatiebeluste formulering in de kop.' });
+      if (!attrOk) criticalBlocks.push({ step: 5, msg: 'Stap 5 · Ontbrekende bronvermelding volgens de gebruiksafspraak.' });
 
       const totalScore = s1 + s2 + s3 + s4 + s5;
       const passed = totalScore >= 80 && criticalBlocks.length === 0;
@@ -2491,8 +2685,73 @@ window.KDGame5 = (function () {
         totalScore: totalScore,
         criticalBlocks: criticalBlocks,
         passed: passed,
-        details: { hasBadSrc: hasBadSrc, photo: photo, photoBlocked: photoBlocked, quoteDistorted: quoteDistorted, totalDur: dur, clipping: clipping, headEval: headEval, leadOk: leadOk }
+        details: {
+          selSrc: selSrc,
+          hasBadSrc: hasBadSrc,
+          factsUnconfirmed: factsUnconfirmed,
+          photo: photo,
+          photoBlocked: photoBlocked,
+          creditOk: creditOk,
+          attrOk: attrOk,
+          quoteDistorted: quoteDistorted,
+          totalDur: dur,
+          clipping: clipping,
+          headEval: headEval,
+          leadOk: leadOk
+        }
       };
+    }
+
+    function currentLeadText(v) {
+      const s1Obj = v.leadParts.slot1.options.find(function (o) { return o.id === state.slot1; });
+      const s2Obj = v.leadParts.slot2.options.find(function (o) { return o.id === state.slot2; });
+      return v.leadParts.before1 + (s1Obj ? s1Obj.text : '') + v.leadParts.between + (s2Obj ? s2Obj.text : '') + v.leadParts.after2;
+    }
+
+    /* Continue live voorvertoning van het ene zelf opgebouwde nieuwsitem (zichtbaar in Stap 1–4) */
+    function renderCompactItemPreview(v, d, cropD) {
+      const fullLead = currentLeadText(v);
+      const srcNames = d.selSrc.map(function (s) { return s.title; });
+      const orderLabels = state.order.map(function (id) {
+        const c = v.clips.find(function (x) { return x.id === id; });
+        return c ? c.label.split(' · ')[0] : id;
+      }).join(' → ');
+      const filledFacts = v.facts.map(function (f) {
+        const val = (state.factInputs[f.id] || '').trim();
+        return val ? KDApp.esc(val) : '<em>open</em>';
+      });
+      return `
+        <div class="card" aria-label="Live voorvertoning van jouw nieuwsitem in opbouw" style="margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <strong style="font-size:14px;">📰 Jouw nieuwsitem in opbouw</strong>
+            <span class="badge">${KDApp.esc(state.ratio)} · ${d.totalDur}s</span>
+          </div>
+          <div class="news-preview">
+            <div class="news-preview-masthead">
+              <span>NOORD LOKAAL · CONCEPT</span>
+              <span>${KDApp.esc(v.kicker)}</span>
+            </div>
+            <div class="news-preview-body" style="padding:10px;">
+              <div style="display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:start;">
+                <div style="aspect-ratio:${state.ratio.replace(':', '/')};max-height:92px;overflow:hidden;border-radius:4px;border:1px solid #CBD5E1;background:#0F172A;position:relative;">
+                  ${croppedPreviewSvg(d.photo.id, cropD)}
+                  ${(state.submitted && d.photoBlocked) ? '<div style="position:absolute;inset:0;background:rgba(127,29,29,0.78);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;text-align:center;">⛔ RECHTEN</div>' : ''}
+                </div>
+                <div style="min-width:0;">
+                  <div id="p5-live-head" style="font-size:14px;font-weight:800;line-height:1.25;margin-bottom:4px;color:#0F172A;">${KDApp.esc(state.headline.trim() || '[Kop nog invullen]')}</div>
+                  <div style="font-size:11.5px;color:#475569;line-height:1.35;">${KDApp.esc(fullLead)}</div>
+                </div>
+              </div>
+              <div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px;">
+                <div><strong>Bronnen (Stap 1):</strong> ${srcNames.length ? KDApp.esc(srcNames.join(', ')) : '<em>nog geen bron geselecteerd</em>'}</div>
+                <div id="p5-live-facts"><strong>Feiten (Stap 1):</strong> ${filledFacts.join(' · ')}</div>
+                <div><strong>Beeld &amp; credit (Stap 2):</strong> ${KDApp.esc(d.photo.fileName)} · <span id="p5-live-credit">${state.credit.trim() ? KDApp.esc(state.credit.trim()) : '<em>geen credit</em>'}</span></div>
+                <div><strong>Montage (Stap 3):</strong> ${KDApp.esc(orderLabels)} (${d.totalDur}s) · Lower-third: <span id="p5-live-lt">${KDApp.esc(state.ltName.trim() || '-')}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function render() {
@@ -2513,7 +2772,7 @@ window.KDGame5 = (function () {
               <span class="badge badge-kd">B1-K1-W3 p. 8 · B1-K2-W1/W4/W5 p. 10–12 · B1-K3-W1 p. 13</span>
               <span class="badge">${KDApp.esc(v.label)}</span>
               <span class="badge">Norm: ≥ 80% + 0 blokkades</span>
-              ${state.submitted ? (ev.passed ? '<span class="badge badge-ok">✓ Geslaagd (' + ev.totalScore + '%)</span>' : '<span class="badge badge-warn">Resultaat: ' + ev.totalScore + '%</span>') : '<span class="badge">Zelfstandig · score na indienen</span>'}
+              ${state.submitted ? (ev.passed ? '<span class="badge badge-ok">✓ Geslaagd (' + ev.totalScore + '%)</span>' : '<span class="badge badge-warn">Resultaat: ' + ev.totalScore + '%</span>') : '<span class="badge">Zelfstandig · geen hints · score na indienen</span>'}
             </div>
             <h1>${KDApp.esc(v.caseName)}</h1>
           </div>
@@ -2527,16 +2786,16 @@ window.KDGame5 = (function () {
           <div class="help-drawer" style="margin-bottom:12px;" role="region" aria-label="Overzicht eisen praktijkproef">
             <h3>Beoordelingsopbouw (100 punten · ≥ 80% zonder blokkades voor oefencertificaat)</h3>
             <ul>
-              <li><strong>Stap 1 · Bronnen (20 pt, B1-K1-W3):</strong> betrouwbare primaire bronnen kiezen, onbevestigde berichten weigeren, 3 kernfeiten verifiëren.</li>
-              <li><strong>Stap 2 · Lichtbak (20 pt, B1-K2-W4):</strong> vrijgegeven beeld kiezen, kadreren op <strong>${v.targetRatio}</strong>, credit en alt-tekst invullen.</li>
-              <li><strong>Stap 3 · Montage (20 pt, B1-K2-W4/W5):</strong> logische nieuwsopbouw, duur ${v.minDur}–${v.maxDur}s, citaat intact zonder ruis, audio in balans op VU-meters, lower-third.</li>
-              <li><strong>Stap 4 · Kop &amp; lead (20 pt, B1-K2-W1):</strong> eigen feitelijke kop (meerdere formuleringen mogelijk) + kloppende lead.</li>
-              <li><strong>Stap 5 · Lokale publicatiecheck (20 pt, B1-K3-W1):</strong> juist online exportformaat, bronvermelding en eindcheck.</li>
+              <li><strong>Stap 1 · Bronnen &amp; feiten (20 pt, B1-K1-W3):</strong> betrouwbare primaire bronnen kiezen, onbevestigde berichten weigeren en kernfeiten verifiëren.</li>
+              <li><strong>Stap 2 · Lichtbak &amp; rechten (20 pt, B1-K2-W4):</strong> vrijgegeven beeld kiezen, uitsnede op <strong>${v.targetRatio}</strong> instellen en credit + alt-tekst invullen.</li>
+              <li><strong>Stap 3 · Montage (20 pt, B1-K2-W4/W5):</strong> logische opbouw, duur ${v.minDur}–${v.maxDur}s, citaat intact zonder ruis, audio onder 0 dB in balans, lower-third.</li>
+              <li><strong>Stap 4 · Kop &amp; lead (20 pt, B1-K2-W1):</strong> eigen feitelijke kop (meerdere formuleringen mogelijk) en kloppende lead.</li>
+              <li><strong>Stap 5 · Lokale publicatiecheck (20 pt, B1-K3-W1):</strong> passend online exportprofiel, verplichte bronvermelding en eindcontrole.</li>
             </ul>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">Zelfstandige toetsvorm: er worden geen inhoudelijke hints getoond. Onbevestigde feiten, ontbrekende rechten/credits, citaatverdraaiing, clipping en misleidende koppen blokkeren publicatie.</p>
           </div>
         ` : ''}
 
-        <!-- Examenwaardige tabbladen: GEEN live deelscores tijdens het maken; pas zichtbaar na indienen! -->
         <nav class="stepper-tabs" aria-label="Werkstations praktijkproef">
           ${[
             { n: 1, title: '1. Bronnen', code: 'B1-K1-W3', sc: ev.scores.s1 },
@@ -2627,21 +2886,24 @@ window.KDGame5 = (function () {
                 }).join('')}
               </div>
             </div>
-            <div class="card">
-              <h2 style="margin:0 0 8px;font-size:16px;">📌 Kernfeiten verifiëren</h2>
-              ${v.facts.map(function (f) {
-                return `
-                  <div style="margin-bottom:10px;">
-                    <label class="field-label" for="p5-f-${f.id}">${KDApp.esc(f.label)}</label>
-                    <input type="text" class="text-input" id="p5-f-${f.id}" data-p5-fact="${f.id}" value="${KDApp.esc(state.factInputs[f.id] || '')}" placeholder="${KDApp.esc(f.ph)}" autocomplete="off">
-                  </div>
-                `;
-              }).join('')}
-              <div class="safety-strip" style="margin:10px 0;">
-                <span aria-hidden="true">🛡️</span>
-                <div>Zelfstandige proef: je bronkeuze wordt niet vooraf verklapt, maar telt direct mee bij de eindbeoordeling in Stap 5.</div>
+            <div>
+              <div class="card">
+                <h2 style="margin:0 0 8px;font-size:16px;">📌 Kernfeiten vastleggen</h2>
+                ${v.facts.map(function (f) {
+                  return `
+                    <div style="margin-bottom:10px;">
+                      <label class="field-label" for="p5-f-${f.id}">${KDApp.esc(f.label)}</label>
+                      <input type="text" class="text-input" id="p5-f-${f.id}" data-p5-fact="${f.id}" value="${KDApp.esc(state.factInputs[f.id] || '')}" placeholder="${KDApp.esc(f.ph)}" autocomplete="off">
+                    </div>
+                  `;
+                }).join('')}
+                <div class="safety-strip" style="margin:10px 0;">
+                  <span aria-hidden="true">🛡️</span>
+                  <div>Onbevestigde bronnen en onbevestigde feiten blokkeren de eindpublicatie in Stap 5.</div>
+                </div>
+                <button type="button" class="btn btn-primary" data-step-next="2" style="width:100%;">Verder naar Stap 2 (Lichtbak) →</button>
               </div>
-              <button type="button" class="btn btn-primary" data-step-next="2" style="width:100%;">Verder naar Stap 2 (Lichtbak) →</button>
+              ${renderCompactItemPreview(v, d, cropD)}
             </div>
           </div>
         `;
@@ -2655,31 +2917,30 @@ window.KDGame5 = (function () {
             <div style="display:flex;flex-direction:column;gap:12px;">
               <div class="studio-surface">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-                  <strong style="font-size:14px;">📷 Werkstation 2 · Zoeker (${v.targetRatio})</strong>
+                  <strong style="font-size:14px;">📷 Werkstation 2 · Lichtbak-zoeker · ${KDApp.esc(photo.fileName)} (doel: ${v.targetRatio})</strong>
                   <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                    ${photo ? `<button type="button" class="btn btn-sm ${state.loupeOn ? 'btn-active' : 'btn-ghost-dark'}" id="p5-loupe-btn">🔍 ${state.loupeOn ? 'Loep uit' : 'Loep'}</button>` : ''}
+                    <button type="button" class="btn btn-sm ${state.loupeOn ? 'btn-active' : 'btn-ghost-dark'}" id="p5-loupe-btn">🔍 ${state.loupeOn ? 'Loep uit' : 'Loep'}</button>
                     ${['16:9', '4:5', '1:1'].map(function (r) {
                       return `<button type="button" class="btn btn-sm ${state.ratio === r ? 'btn-primary' : 'btn-ghost-dark'}" data-p5-ratio="${r}">${r}</button>`;
                     }).join('')}
                   </div>
                 </div>
-                ${photo ? `
-                  <div class="crop-stage ${state.loupeOn ? 'loupe-active' : ''}">
-                    ${KDSvg.photoSvg(photo.id)}
-                    ${!state.loupeOn ? `<div class="crop-frame" style="left:${state.cropX}%;top:${state.cropY}%;width:${cropD.w}%;height:${cropD.h}%;"><span class="crop-frame-label">${state.ratio}</span></div>` : ''}
-                    ${showBlock ? `<div class="crop-blocked-stamp"><span style="font-size:24px;">⛔</span><span>${KDApp.esc(photo.blockReason)}</span></div>` : ''}
-                  </div>
-                  <div class="crop-controls">
-                    <button type="button" class="btn btn-sm btn-ghost-dark" id="p5-c-left" aria-label="Links">←</button>
-                    <button type="button" class="btn btn-sm btn-ghost-dark" id="p5-c-up" aria-label="Omhoog">↑</button>
-                    <button type="button" class="btn btn-sm btn-ghost-dark" id="p5-c-down" aria-label="Omlaag">↓</button>
-                    <button type="button" class="btn btn-sm btn-ghost-dark" id="p5-c-right" aria-label="Rechts">→</button>
-                  </div>
-                ` : `
-                  <div class="crop-stage" style="display:flex;align-items:center;justify-content:center;color:#CBD5E1;text-align:center;padding:20px;">
-                    <div><strong>Kies hieronder een beeld op de lichtbak</strong><div style="font-size:13px;color:#94A3B8;margin-top:4px;">Onderzoek zelf de gebruiksafspraak per foto.</div></div>
-                  </div>
-                `}
+                <div class="crop-stage ${state.loupeOn ? 'loupe-active' : ''}" id="p5-crop-stage">
+                  ${KDSvg.photoSvg(photo.id)}
+                  ${!state.loupeOn ? `<div class="crop-frame" id="p5-crop-frame" tabindex="0" role="slider" aria-label="Cropkader verplaatsen met pijltjestoetsen of slepen" aria-valuetext="Horizontaal ${Math.round(state.cropX)} procent, verticaal ${Math.round(state.cropY)} procent" style="left:${state.cropX}%;top:${state.cropY}%;width:${cropD.w}%;height:${cropD.h}%;"><span class="crop-frame-label">${state.ratio}</span></div>` : ''}
+                  ${showBlock ? `<div class="crop-blocked-stamp"><span style="font-size:24px;">⛔</span><span>${KDApp.esc(photo.blockReason)}</span></div>` : ''}
+                </div>
+                <div class="crop-controls">
+                  <button type="button" class="btn btn-sm btn-ghost-dark" id="p5-c-left" aria-label="Links">←</button>
+                  <button type="button" class="btn btn-sm btn-ghost-dark" id="p5-c-up" aria-label="Omhoog">↑</button>
+                  <button type="button" class="btn btn-sm btn-ghost-dark" id="p5-c-down" aria-label="Omlaag">↓</button>
+                  <button type="button" class="btn btn-sm btn-ghost-dark" id="p5-c-right" aria-label="Rechts">→</button>
+                  <label style="font-size:12px;color:#CBD5E1;font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-left:auto;">
+                    Zoom:
+                    <input type="range" id="p5-zoom" min="100" max="150" step="5" value="${state.zoom}" style="width:100px;">
+                    <span>${state.zoom}%</span>
+                  </label>
+                </div>
               </div>
 
               <div class="card">
@@ -2695,24 +2956,31 @@ window.KDGame5 = (function () {
                     `;
                   }).join('')}
                 </div>
-                ${photo ? `<div class="card-subtle" style="margin-top:10px;font-size:13px;"><strong>${KDApp.esc(photo.fileName)} · ${KDApp.esc(photo.title)}</strong> (${KDApp.esc(photo.res)})<br>${KDApp.esc(photo.agreement)}</div>` : ''}
+                <div class="card-subtle" style="margin-top:10px;font-size:13px;"><strong>${KDApp.esc(photo.fileName)} · ${KDApp.esc(photo.title)}</strong> (${KDApp.esc(photo.res)})<br>${KDApp.esc(photo.agreement)}</div>
               </div>
             </div>
 
-            <div class="card">
-              <h2 style="margin:0 0 8px;font-size:16px;">Credit &amp; alt-tekst (B1-K2-W4)</h2>
-              <div style="margin-bottom:10px;">
-                <label class="field-label" for="p5-credit">Fotocredit (conform gebruiksafspraak)</label>
-                <input type="text" id="p5-credit" class="text-input" value="${KDApp.esc(state.credit)}" placeholder="Vul fotograaf in volgens gebruiksafspraak" autocomplete="off">
+            <div>
+              <div class="card">
+                <h2 style="margin:0 0 8px;font-size:16px;">Credit &amp; alt-tekst (B1-K2-W4)</h2>
+                <div style="margin-bottom:10px;">
+                  <label class="field-label" for="p5-credit">Fotocredit (conform gebruiksafspraak)</label>
+                  <input type="text" id="p5-credit" class="text-input" value="${KDApp.esc(state.credit)}" placeholder="Naam fotograaf" autocomplete="off">
+                </div>
+                <div style="margin-bottom:12px;">
+                  <label class="field-label" for="p5-alt">Alt-tekst (korte feitelijke beschrijving)</label>
+                  <input type="text" id="p5-alt" class="text-input" value="${KDApp.esc(state.altText)}" placeholder="Feitelijke beschrijving" autocomplete="off">
+                </div>
+                <div class="safety-strip" style="margin-bottom:10px;">
+                  <span aria-hidden="true">🛡️</span>
+                  <div>Ongeschikt beeld of ontbrekende fotocredit blokkeert de eindpublicatie in Stap 5.</div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn" data-step-next="1">← Stap 1</button>
+                  <button type="button" class="btn btn-primary" data-step-next="3">Verder naar Stap 3 →</button>
+                </div>
               </div>
-              <div style="margin-bottom:12px;">
-                <label class="field-label" for="p5-alt">Alt-tekst (korte feitelijke beschrijving)</label>
-                <input type="text" id="p5-alt" class="text-input" value="${KDApp.esc(state.altText)}" placeholder="Beschrijf kort wat er op het beeld staat" autocomplete="off">
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn" data-step-next="1">← Stap 1</button>
-                <button type="button" class="btn btn-primary" data-step-next="3">Verder naar Stap 3 →</button>
-              </div>
+              ${renderCompactItemPreview(v, d, cropD)}
             </div>
           </div>
         `;
@@ -2769,7 +3037,7 @@ window.KDGame5 = (function () {
                     <span class="nle-playhead-fill" style="width:${playheadPct}%;"></span>
                   </div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
-                    <strong style="font-size:13px;">Spreker uit bron: ${KDApp.esc(v.speakerName)} (${KDApp.esc(v.speakerRole)})</strong>
+                    <strong style="font-size:13px;">Sprekergegevens uit dossier: ${KDApp.esc(v.speakerName)} (${KDApp.esc(v.speakerRole)})</strong>
                     <span class="badge">Nu: ${d.totalDur}s · Doel: ${v.minDur}–${v.maxDur}s</span>
                   </div>
                   <div class="timeline-clips">
@@ -2819,35 +3087,38 @@ window.KDGame5 = (function () {
               </div>
             </div>
 
-            <div class="card">
-              <h2 style="margin:0 0 8px;font-size:16px;">🎚️ Audiobalans &amp; Lower-third</h2>
-              <div style="margin-bottom:8px;">
-                <label class="field-label" for="p5-sp-db">A1 Spraak: ${state.speechDb} dB</label>
-                <input type="range" id="p5-sp-db" min="-24" max="6" value="${state.speechDb}" style="width:100%;">
+            <div>
+              <div class="card">
+                <h2 style="margin:0 0 8px;font-size:16px;">🎚️ Audiobalans &amp; Lower-third</h2>
+                <div style="margin-bottom:8px;">
+                  <label class="field-label" for="p5-sp-db">A1 Spraak: ${state.speechDb} dB</label>
+                  <input type="range" id="p5-sp-db" min="-24" max="6" value="${state.speechDb}" style="width:100%;">
+                </div>
+                <div style="margin-bottom:10px;">
+                  <label class="field-label" for="p5-am-db">A2 Omgeving: ${state.ambientDb} dB</label>
+                  <input type="range" id="p5-am-db" min="-30" max="0" value="${state.ambientDb}" style="width:100%;">
+                </div>
+                ${d.clipping ? '<div class="status-slot tone-stop" style="margin-bottom:10px;"><span class="fb-icon">⛔</span><div><strong>Clipping (&gt; 0 dB)</strong> gedetecteerd op A1 Spraak.</div></div>' : ''}
+                <div style="margin-bottom:8px;">
+                  <label class="field-label" for="p5-lt-clip">Lower-third op clip:</label>
+                  <select id="p5-lt-clip" class="select-input">
+                    ${v.clips.map(function (c) { return `<option value="${c.id}" ${state.ltClip === c.id ? 'selected' : ''}>${KDApp.esc(c.label)}</option>`; }).join('')}
+                  </select>
+                </div>
+                <div style="margin-bottom:8px;">
+                  <label class="field-label" for="p5-lt-name">Naam spreker</label>
+                  <input type="text" id="p5-lt-name" class="text-input" value="${KDApp.esc(state.ltName)}" placeholder="Naam spreker">
+                </div>
+                <div style="margin-bottom:12px;">
+                  <label class="field-label" for="p5-lt-role">Functie spreker</label>
+                  <input type="text" id="p5-lt-role" class="text-input" value="${KDApp.esc(state.ltRole)}" placeholder="Functie spreker">
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn" data-step-next="2">← Stap 2</button>
+                  <button type="button" class="btn btn-primary" data-step-next="4">Verder naar Stap 4 →</button>
+                </div>
               </div>
-              <div style="margin-bottom:10px;">
-                <label class="field-label" for="p5-am-db">A2 Omgeving: ${state.ambientDb} dB</label>
-                <input type="range" id="p5-am-db" min="-30" max="0" value="${state.ambientDb}" style="width:100%;">
-              </div>
-              ${d.clipping ? '<div class="status-slot tone-stop" style="margin-bottom:10px;"><span class="fb-icon">⛔</span><div><strong>Clipping (&gt; 0 dB):</strong> verlaag A1 Spraak onder 0 dB.</div></div>' : ''}
-              <div style="margin-bottom:8px;">
-                <label class="field-label" for="p5-lt-clip">Lower-third op clip:</label>
-                <select id="p5-lt-clip" class="select-input">
-                  ${v.clips.map(function (c) { return `<option value="${c.id}" ${state.ltClip === c.id ? 'selected' : ''}>${KDApp.esc(c.label)}</option>`; }).join('')}
-                </select>
-              </div>
-              <div style="margin-bottom:8px;">
-                <label class="field-label" for="p5-lt-name">Naam spreker</label>
-                <input type="text" id="p5-lt-name" class="text-input" value="${KDApp.esc(state.ltName)}" placeholder="Uit bronkaart">
-              </div>
-              <div style="margin-bottom:12px;">
-                <label class="field-label" for="p5-lt-role">Functie spreker</label>
-                <input type="text" id="p5-lt-role" class="text-input" value="${KDApp.esc(state.ltRole)}" placeholder="Uit bronkaart">
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn" data-step-next="2">← Stap 2</button>
-                <button type="button" class="btn btn-primary" data-step-next="4">Verder naar Stap 4 →</button>
-              </div>
+              ${renderCompactItemPreview(v, d, cropD)}
             </div>
           </div>
         `;
@@ -2861,54 +3132,118 @@ window.KDGame5 = (function () {
           : (state.activeSlotEditor === 'slot2' ? { key: 'slot2', label: v.leadParts.slot2.label, opts: state.slot2Options, cur: state.slot2 } : null);
 
         return `
-          <div class="card">
-            <h2 style="margin:0 0 8px;font-size:16px;">✍️ Werkstation 4 · Misleidende kop &amp; inline lead herstellen (B1-K2-W1, p. 10)</h2>
-            <div style="margin-bottom:12px;">
-              <label class="field-label" for="p5-headline">Eigen feitelijke nieuwskop (<span id="p5-char-count">${state.headline.trim().length}</span> tekens · meerdere formuleringen toegestaan):</label>
-              <input type="text" id="p5-headline" class="text-input" value="${KDApp.esc(state.headline)}" autocomplete="off">
-            </div>
-
-            <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Klik op de twee gemarkeerde fragmenten in de lead om te redigeren:</div>
-            <div class="lead-editor-sheet">
-              ${KDApp.esc(v.leadParts.before1)}
-              <button type="button" class="inline-edit-token ${state.activeSlotEditor === 'slot1' ? 'token-open' : ''}" id="p5-tok-1" aria-expanded="${state.activeSlotEditor === 'slot1'}">✎ ${KDApp.esc(s1Obj ? s1Obj.text : '')}</button>
-              ${KDApp.esc(v.leadParts.between)}
-              <button type="button" class="inline-edit-token ${state.activeSlotEditor === 'slot2' ? 'token-open' : ''}" id="p5-tok-2" aria-expanded="${state.activeSlotEditor === 'slot2'}">✎ ${KDApp.esc(s2Obj ? s2Obj.text : '')}</button>
-              ${KDApp.esc(v.leadParts.after2)}
-            </div>
-
-            ${activeSlotObj ? `
-              <div class="card-subtle" style="margin-top:10px;border-color:#2563EB;">
-                <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Kies formulering voor ${KDApp.esc(activeSlotObj.label)}:</div>
-                <div style="display:flex;flex-direction:column;gap:6px;">
-                  ${activeSlotObj.opts.map(function (o) {
-                    const picked = activeSlotObj.cur === o.id;
-                    return `<button type="button" class="btn btn-sm ${picked ? 'btn-active' : ''}" data-p5-lead="${activeSlotObj.key}:${o.id}" style="justify-content:flex-start;text-align:left;height:auto;padding:8px 10px;font-weight:500;">${picked ? '●' : '○'} ${KDApp.esc(o.text)}</button>`;
-                  }).join('')}
-                </div>
+          <div class="workplace-grid">
+            <div class="card">
+              <h2 style="margin:0 0 8px;font-size:16px;">✍️ Werkstation 4 · Misleidende kop &amp; inline lead herstellen (B1-K2-W1, p. 10)</h2>
+              <div style="margin-bottom:12px;">
+                <label class="field-label" for="p5-headline">Eigen feitelijke nieuwskop (<span id="p5-char-count">${state.headline.trim().length}</span> tekens · meerdere formuleringen toegestaan):</label>
+                <input type="text" id="p5-headline" class="text-input" value="${KDApp.esc(state.headline)}" autocomplete="off">
               </div>
-            ` : ''}
 
-            ${state.submitted ? `
-              <ul class="rubric-list" style="margin-top:12px;">
-                ${d.headEval.checks.map(function (c) {
-                  return `<li class="rubric-item ${c.pass ? 'pass' : 'fail'}"><span>${c.pass ? '✓' : '✕'}</span><div><strong>${KDApp.esc(c.label)}</strong>${(!c.pass && c.reason) ? '<br>' + KDApp.esc(c.reason) : ''}</div></li>`;
-                }).join('')}
-              </ul>
-            ` : ''}
+              <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Klik op de twee gemarkeerde fragmenten in de lead om te redigeren:</div>
+              <div class="lead-editor-sheet">
+                ${KDApp.esc(v.leadParts.before1)}
+                <button type="button" class="inline-edit-token ${state.activeSlotEditor === 'slot1' ? 'token-open' : ''}" id="p5-tok-1" aria-expanded="${state.activeSlotEditor === 'slot1'}">✎ ${KDApp.esc(s1Obj ? s1Obj.text : '')}</button>
+                ${KDApp.esc(v.leadParts.between)}
+                <button type="button" class="inline-edit-token ${state.activeSlotEditor === 'slot2' ? 'token-open' : ''}" id="p5-tok-2" aria-expanded="${state.activeSlotEditor === 'slot2'}">✎ ${KDApp.esc(s2Obj ? s2Obj.text : '')}</button>
+                ${KDApp.esc(v.leadParts.after2)}
+              </div>
 
-            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn" data-step-next="3">← Stap 3</button>
-              <button type="button" class="btn btn-primary" data-step-next="5">Verder naar Stap 5 (Publicatiecheck) →</button>
+              ${activeSlotObj ? `
+                <div class="card-subtle" style="margin-top:10px;border-color:#2563EB;">
+                  <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Kies formulering voor ${KDApp.esc(activeSlotObj.label)}:</div>
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    ${activeSlotObj.opts.map(function (o) {
+                      const picked = activeSlotObj.cur === o.id;
+                      return `<button type="button" class="btn btn-sm ${picked ? 'btn-active' : ''}" data-p5-lead="${activeSlotObj.key}:${o.id}" style="justify-content:flex-start;text-align:left;height:auto;padding:8px 10px;font-weight:500;">${picked ? '●' : '○'} ${KDApp.esc(o.text)}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              ${state.submitted ? `
+                <ul class="rubric-list" style="margin-top:12px;">
+                  ${d.headEval.checks.map(function (c) {
+                    return `<li class="rubric-item ${c.pass ? 'pass' : 'fail'}"><span>${c.pass ? '✓' : '✕'}</span><div><strong>${KDApp.esc(c.label)}</strong>${(!c.pass && c.reason) ? '<br>' + KDApp.esc(c.reason) : ''}</div></li>`;
+                  }).join('')}
+                </ul>
+              ` : ''}
+
+              <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn" data-step-next="3">← Stap 3</button>
+                <button type="button" class="btn btn-primary" data-step-next="5">Verder naar Stap 5 (Publicatiecheck) →</button>
+              </div>
+            </div>
+            <div>
+              ${renderCompactItemPreview(v, d, cropD)}
             </div>
           </div>
         `;
       }
 
-      // Stap 5: Lokale publicatiecheck met 3 realistische mbo-4 exportopties
-      const s1Obj = v.leadParts.slot1.options.find(function (o) { return o.id === state.slot1; });
-      const s2Obj = v.leadParts.slot2.options.find(function (o) { return o.id === state.slot2; });
-      const fullLead = v.leadParts.before1 + (s1Obj ? s1Obj.text : '') + v.leadParts.between + (s2Obj ? s2Obj.text : '') + v.leadParts.after2;
+      // Stap 5: Lokale publicatiecheck met volledige Web / Mobiel voorvertoning van het hele opgebouwde nieuwsitem
+      const fullLead = currentLeadText(v);
+      const orderLabels = state.order.map(function (id) {
+        const c = v.clips.find(function (x) { return x.id === id; });
+        const t = state.trims[id];
+        return c ? (c.label.split(' · ')[0] + ' (' + (t.outPt - t.inPt) + 's)') : id;
+      }).join(' → ');
+      const factSummary = v.facts.map(function (f) {
+        const val = (state.factInputs[f.id] || '').trim();
+        return '<span><strong>' + KDApp.esc(f.label) + '</strong> ' + (val ? KDApp.esc(val) : '<em>ontbreekt</em>') + '</span>';
+      }).join(' · ');
+
+      const fullPreviewHtml = state.previewMode === 'mobiel' ? `
+        <div class="phone-frame" aria-label="Mobiele voorvertoning van het nieuwsitem">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <div class="phone-push">
+              <strong>🔔 NOORD LOKAAL</strong> · ${KDApp.esc(state.ratio)} · ${d.totalDur}s video<br>
+              <span>${KDApp.esc(state.headline.trim())}</span>
+            </div>
+            <div style="padding:10px;">
+              <div style="text-align:center;margin-bottom:8px;">
+                <div style="display:inline-block;width:${state.ratio === '4:5' ? '140px' : '100%'};max-width:100%;aspect-ratio:${state.ratio.replace(':', '/')};overflow:hidden;border-radius:4px;border:1px solid #CBD5E1;position:relative;">
+                  ${croppedPreviewSvg(d.photo.id, cropD)}
+                  ${(state.submitted && d.photoBlocked) ? '<div style="position:absolute;inset:0;background:rgba(127,29,29,0.78);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;">⛔ GEBLOKKEERD</div>' : ''}
+                </div>
+              </div>
+              <h3 class="news-preview-headline" style="font-size:16px;margin-bottom:6px;">${KDApp.esc(state.headline.trim())}</h3>
+              <p class="news-preview-lead" style="font-size:12px;">${KDApp.esc(fullLead)}</p>
+              <div style="font-size:11px;color:var(--muted);padding-top:6px;border-top:1px solid var(--border);">
+                <strong>Credit:</strong> ${KDApp.esc(state.credit.trim() || 'ontbreekt')}<br>
+                <strong>Bron:</strong> ${KDApp.esc(state.attribution.trim() || 'ontbreekt')}
+              </div>
+            </div>
+          </div>
+        </div>
+      ` : `
+        <div class="news-preview" aria-label="Web-voorvertoning van het nieuwsitem">
+          <div class="news-preview-masthead">
+            <span>NOORD LOKAAL · ${KDApp.esc(v.kicker)}</span>
+            <span>${KDApp.esc(state.ratio)} · ${d.totalDur}s video</span>
+          </div>
+          <div class="news-preview-body">
+            <div style="margin-bottom:10px;text-align:center;">
+              <div style="display:inline-block;width:${state.ratio === '4:5' ? '156px' : '100%'};max-width:100%;aspect-ratio:${state.ratio.replace(':', '/')};overflow:hidden;border-radius:4px;border:1px solid #CBD5E1;position:relative;">
+                ${croppedPreviewSvg(d.photo.id, cropD)}
+                ${(state.submitted && d.photoBlocked) ? '<div style="position:absolute;inset:0;background:rgba(127,29,29,0.78);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;">⛔ GEBLOKKEERD</div>' : ''}
+              </div>
+            </div>
+            <h3 class="news-preview-headline">${KDApp.esc(state.headline.trim())}</h3>
+            <p class="news-preview-lead">${KDApp.esc(fullLead)}</p>
+            <div class="card-subtle" style="font-size:12px;margin-bottom:8px;padding:8px 10px;">
+              <div><strong>Feitenkader (Stap 1):</strong> ${factSummary}</div>
+              <div style="margin-top:4px;"><strong>Videomontage (Stap 3):</strong> ${KDApp.esc(orderLabels)} · A1 ${state.speechDb} dB / A2 ${state.ambientDb} dB</div>
+            </div>
+            <div style="font-size:12px;color:var(--muted);padding-top:6px;border-top:1px solid var(--border);">
+              <strong>Beeldcredit (Stap 2):</strong> ${KDApp.esc(state.credit.trim() || 'ontbreekt')}<br>
+              <strong>Bronvermelding (Stap 5):</strong> ${KDApp.esc(state.attribution.trim() || 'ontbreekt')}<br>
+              <strong>Lower-third (Stap 3):</strong> ${KDApp.esc(state.ltName.trim() || '-')} (${KDApp.esc(state.ltRole.trim() || '-')})
+            </div>
+          </div>
+        </div>
+      `;
 
       return `
         <div class="workplace-grid">
@@ -2926,16 +3261,16 @@ window.KDGame5 = (function () {
             </div>
             <div style="margin-bottom:10px;">
               <label class="field-label" for="p5-attr">Bronvermelding bij het artikel:</label>
-              <input type="text" id="p5-attr" class="text-input" value="${KDApp.esc(state.attribution)}" placeholder="Vermeld gebruikte primaire bronnen" autocomplete="off">
+              <input type="text" id="p5-attr" class="text-input" value="${KDApp.esc(state.attribution)}" placeholder="Gebruikte primaire bron(nen)" autocomplete="off">
             </div>
             <div class="card-subtle" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
               <label style="display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;">
                 <input type="checkbox" id="p5-chk-facts" ${state.confirmChecks.facts ? 'checked' : ''} style="width:20px;height:20px;">
-                Alle kernfeiten komen overeen met de gekozen primaire bronnen.
+                Alle kernfeiten zijn bevestigd door de gekozen primaire bronnen.
               </label>
               <label style="display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;">
                 <input type="checkbox" id="p5-chk-rights" ${state.confirmChecks.rights ? 'checked' : ''} style="width:20px;height:20px;">
-                Beeld, credit en bronvermelding voldoen aan de fictieve gebruiksafspraken.
+                Beeld, fotocredit en bronvermelding voldoen aan de fictieve gebruiksafspraken.
               </label>
               <label style="display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;">
                 <input type="checkbox" id="p5-chk-sim" ${state.confirmChecks.simulation ? 'checked' : ''} style="width:20px;height:20px;">
@@ -2952,7 +3287,7 @@ window.KDGame5 = (function () {
                   <strong>Publicatie geblokkeerd tot herstel (score: ${ev.totalScore}%):</strong>
                   <ul style="margin:6px 0 0 18px;padding:0;">
                     ${ev.criticalBlocks.map(function (b) {
-                      return `<li style="margin-bottom:4px;">${KDApp.esc(b.msg)} <button type="button" class="btn btn-sm" data-step-next="${b.step}" style="min-height:28px;padding:2px 8px;margin-left:4px;">Herstel in Stap ${b.step} →</button></li>`;
+                      return `<li style="margin-bottom:4px;">${KDApp.esc(b.msg)} <button type="button" class="btn btn-sm" data-step-next="${b.step}" style="min-height:28px;padding:2px 8px;margin-left:4px;">Naar Stap ${b.step} →</button></li>`;
                     }).join('')}
                   </ul>
                 </div>
@@ -2962,7 +3297,7 @@ window.KDGame5 = (function () {
             ${state.submitted && ev.criticalBlocks.length === 0 && !ev.passed ? `
               <div class="status-slot tone-warn" role="alert" style="margin-bottom:12px;">
                 <span class="fb-icon">⚠</span>
-                <div><strong>Nog niet geslaagd (${ev.totalScore}% — norm is 80%).</strong> Bekijk de deelscores op de tabbladen hierboven, herstel de werkstations onder 16/20 en dien opnieuw in.</div>
+                <div><strong>Nog niet geslaagd (${ev.totalScore}% — norm is 80%).</strong> Bekijk de deelscores op de tabbladen hierboven, verbeter de openstaande werkstations en dien opnieuw in.</div>
               </div>
             ` : ''}
 
@@ -2974,30 +3309,14 @@ window.KDGame5 = (function () {
           </div>
 
           <div class="card">
-            <h2 style="margin:0 0 8px;font-size:15px;">📰 Live publicatie-preview</h2>
-            <div class="news-preview">
-              <div class="news-preview-masthead">
-                <span>NOORD LOKAAL · SIMULATIE</span>
-                <span>${KDApp.esc(state.ratio)} · ${d.totalDur}s video</span>
-              </div>
-              <div class="news-preview-body">
-                ${d.photo ? `
-                  <div style="margin-bottom:10px;text-align:center;">
-                    <div style="display:inline-block;width:${state.ratio === '4:5' ? '150px' : '100%'};max-width:100%;aspect-ratio:${state.ratio.replace(':', '/')};overflow:hidden;border-radius:4px;border:1px solid #CBD5E1;position:relative;">
-                      ${croppedPreviewSvg(d.photo.id, cropD)}
-                      ${(state.submitted && d.photoBlocked) ? '<div style="position:absolute;inset:0;background:rgba(127,29,29,0.72);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;">⛔ GEBLOKKEERD</div>' : ''}
-                    </div>
-                  </div>
-                ` : '<div class="card-subtle" style="margin-bottom:10px;font-size:12px;text-align:center;">Nog geen beeld geselecteerd in Stap 2</div>'}
-                <h3 class="news-preview-headline">${KDApp.esc(state.headline.trim())}</h3>
-                <p class="news-preview-lead">${KDApp.esc(fullLead)}</p>
-                <div style="font-size:12px;color:var(--muted);padding-top:6px;border-top:1px solid var(--border);">
-                  <strong>Credit:</strong> ${KDApp.esc(state.credit.trim() || 'ontbreekt')}<br>
-                  <strong>Bronvermelding:</strong> ${KDApp.esc(state.attribution.trim() || 'ontbreekt')}<br>
-                  <strong>Lower-third:</strong> ${KDApp.esc(state.ltName.trim() || '-')} (${KDApp.esc(state.ltRole.trim() || '-')})
-                </div>
+            <div class="preview-toggle-bar">
+              <h2 style="margin:0;font-size:15px;">📰 Definitieve voorvertoning</h2>
+              <div class="preview-tabs" role="tablist" aria-label="Voorvertoning schakelen">
+                <button type="button" class="preview-tab-btn ${state.previewMode === 'web' ? 'active' : ''}" data-p5-preview="web" role="tab" aria-selected="${state.previewMode === 'web'}">📰 Web</button>
+                <button type="button" class="preview-tab-btn ${state.previewMode === 'mobiel' ? 'active' : ''}" data-p5-preview="mobiel" role="tab" aria-selected="${state.previewMode === 'mobiel'}">📱 Mobiel</button>
               </div>
             </div>
+            ${fullPreviewHtml}
           </div>
         </div>
       `;
@@ -3015,6 +3334,13 @@ window.KDGame5 = (function () {
         });
       });
 
+      container.querySelectorAll('[data-p5-preview]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.previewMode = b.getAttribute('data-p5-preview');
+          KDApp.playTone('click'); render();
+        });
+      });
+
       // Stap 1
       container.querySelectorAll('[data-p5-src]').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -3024,13 +3350,23 @@ window.KDGame5 = (function () {
         });
       });
       container.querySelectorAll('[data-p5-fact]').forEach(function (inp) {
-        inp.addEventListener('input', function () { state.factInputs[inp.getAttribute('data-p5-fact')] = inp.value; });
+        inp.addEventListener('input', function () {
+          state.factInputs[inp.getAttribute('data-p5-fact')] = inp.value;
+          const lf = container.querySelector('#p5-live-facts');
+          if (lf) {
+            lf.innerHTML = '<strong>Feiten (Stap 1):</strong> ' + v.facts.map(function (f) {
+              const val = (state.factInputs[f.id] || '').trim();
+              return val ? KDApp.esc(val) : '<em>open</em>';
+            }).join(' · ');
+          }
+        });
       });
 
       // Stap 2
       container.querySelectorAll('[data-p5-photo]').forEach(function (b) {
         b.addEventListener('click', function () {
           state.selectedPhotoId = b.getAttribute('data-p5-photo');
+          state.photoTouched = true;
           state.loupeOn = false;
           KDApp.playTone('click'); render();
         });
@@ -3042,7 +3378,41 @@ window.KDGame5 = (function () {
       const cr = container.querySelector('#p5-c-right'); if (cr) cr.addEventListener('click', function () { mvCrop(6, 0); });
       const cu = container.querySelector('#p5-c-up'); if (cu) cu.addEventListener('click', function () { mvCrop(0, -6); });
       const cd = container.querySelector('#p5-c-down'); if (cd) cd.addEventListener('click', function () { mvCrop(0, 6); });
-      const p5c = container.querySelector('#p5-credit'); if (p5c) p5c.addEventListener('input', function (e) { state.credit = e.target.value; });
+      const p5z = container.querySelector('#p5-zoom'); if (p5z) p5z.addEventListener('input', function (e) { state.zoom = Number(e.target.value); render(); });
+      const p5Frame = container.querySelector('#p5-crop-frame');
+      const p5Stage = container.querySelector('#p5-crop-stage');
+      if (p5Frame && p5Stage) {
+        p5Frame.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); mvCrop(-4, 0); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); mvCrop(4, 0); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); mvCrop(0, -4); }
+          else if (e.key === 'ArrowDown') { e.preventDefault(); mvCrop(0, 4); }
+        });
+        p5Frame.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          const rect = p5Stage.getBoundingClientRect();
+          const sx = e.clientX, sy = e.clientY, ox = state.cropX, oy = state.cropY;
+          function onMove(evM) {
+            const curD = ratioDims(state.ratio, state.zoom);
+            state.cropX = Math.max(0, Math.min(100 - curD.w, ox + ((evM.clientX - sx) / rect.width) * 100));
+            state.cropY = Math.max(0, Math.min(100 - curD.h, oy + ((evM.clientY - sy) / rect.height) * 100));
+            p5Frame.style.left = state.cropX + '%'; p5Frame.style.top = state.cropY + '%';
+          }
+          function onUp() {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+            render();
+          }
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+        });
+      }
+      const p5c = container.querySelector('#p5-credit');
+      if (p5c) p5c.addEventListener('input', function (e) {
+        state.credit = e.target.value;
+        const lc = container.querySelector('#p5-live-credit');
+        if (lc) lc.innerHTML = state.credit.trim() ? KDApp.esc(state.credit.trim()) : '<em>geen credit</em>';
+      });
       const p5a = container.querySelector('#p5-alt'); if (p5a) p5a.addEventListener('input', function (e) { state.altText = e.target.value; });
 
       // Stap 3
@@ -3126,6 +3496,7 @@ window.KDGame5 = (function () {
       const ltn = container.querySelector('#p5-lt-name'); if (ltn) ltn.addEventListener('input', function (e) {
         state.ltName = e.target.value;
         const m = container.querySelector('#p5-mon-name'); if (m) m.textContent = state.ltName.trim() || '[Naam spreker]';
+        const llt = container.querySelector('#p5-live-lt'); if (llt) llt.textContent = state.ltName.trim() || '-';
       });
       const ltr = container.querySelector('#p5-lt-role'); if (ltr) ltr.addEventListener('input', function (e) {
         state.ltRole = e.target.value;
@@ -3138,6 +3509,7 @@ window.KDGame5 = (function () {
         hIn.addEventListener('input', function () {
           state.headline = hIn.value;
           const cc = container.querySelector('#p5-char-count'); if (cc) cc.textContent = String(state.headline.trim().length);
+          const lh = container.querySelector('#p5-live-head'); if (lh) lh.textContent = state.headline.trim() || '[Kop nog invullen]';
         });
       }
       const t1 = container.querySelector('#p5-tok-1'); if (t1) t1.addEventListener('click', function () { state.activeSlotEditor = state.activeSlotEditor === 'slot1' ? null : 'slot1'; KDApp.playTone('click'); render(); });
@@ -3157,17 +3529,18 @@ window.KDGame5 = (function () {
       const crh = container.querySelector('#p5-chk-rights'); if (crh) crh.addEventListener('change', function (e) { state.confirmChecks.rights = e.target.checked; render(); });
       const csm = container.querySelector('#p5-chk-sim'); if (csm) csm.addEventListener('change', function (e) { state.confirmChecks.simulation = e.target.checked; render(); });
 
-      // Proefcheck (telt niet mee): meldt alleen open blokkades/ontbrekende stappen zonder punten weg te geven!
+      // Proefcheck (telt niet mee, geeft geen antwoordhints): meldt alleen of stappen gevuld zijn en of er blokkades openstaan
       const tr = container.querySelector('#p5-trial-btn');
       if (tr) {
         tr.addEventListener('click', function () {
           const r = evaluateAll();
           const st = stepFilledStatus();
           const openSteps = [1, 2, 3, 4, 5].filter(function (n) { return !st[n]; });
+          const blockSteps = Array.from(new Set(r.criticalBlocks.map(function (b) { return b.step; })));
           KDApp.playTone('click');
           state.trialMsg = 'Proefcheck (telt niet mee voor je eindscore): ' +
             (openSteps.length ? 'nog niet volledig ingevulde stappen: ' + openSteps.join(', ') + '. ' : 'alle 5 stappen zijn ingevuld. ') +
-            (r.criticalBlocks.length ? 'Let op: er staan nog ' + r.criticalBlocks.length + ' veiligheids-/rechtenblokkade(s) open (in stap ' + r.criticalBlocks.map(function (b) { return b.step; }).join(', ') + ').' : 'Geen veiligheids- of rechtenblokkades gedetecteerd — je kunt nu indienen voor je eindscore.');
+            (blockSteps.length ? 'Er staan nog blokkades open voor onbevestigde feiten, rechten of veiligheid in stap ' + blockSteps.join(', ') + '.' : 'Geen veiligheids- of rechtenblokkades gedetecteerd.');
           render();
         });
       }

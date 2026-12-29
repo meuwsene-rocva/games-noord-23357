@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oefening 1 · Feitencheck aan de redactiedesk — MBO College Noord · KD 23357</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ED1A3B'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='18' font-weight='bold' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E">
-  
-  
-  
   <style>
 /* MBO College Noord · KD 23357 Mediaredactie · v2 Oefenwerkplaats Huisstijl */
 :root {
@@ -1149,6 +1146,187 @@ label.field-label { display: block; font-size: 13px; font-weight: 700; margin-bo
   background: linear-gradient(90deg, #1E293B 0%, #1E293B 68%, #451A03 68%, #451A03 84%, #450A0A 84%, #450A0A 100%);
 }
 
+/* Ronde 3: Bronnentijdlijn, Feitennotitieblok, Mobiel/Krant-voorvertoning & Verschilstrook */
+.source-timeline {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.timeline-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  position: relative;
+  margin-top: 8px;
+}
+.timeline-node {
+  text-align: left;
+  background: var(--surface-subtle);
+  border: 2px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--brand-text);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.timeline-node:hover { border-color: var(--brand-text); }
+.timeline-node.node-active { border-color: #1D4ED8; background: #EFF6FF; }
+.timeline-node.node-flagged { border-color: var(--stop-border); background: #FEF2F2; }
+.timeline-time { font-size: 11px; font-weight: 800; color: #1E3A5F; text-transform: uppercase; letter-spacing: 0.03em; }
+.timeline-label { font-size: 12px; font-weight: 700; line-height: 1.25; }
+
+.fact-notepad {
+  background: repeating-linear-gradient(#FFFDF7 0px, #FFFDF7 31px, #EAE2CF 32px);
+  border: 1px solid #DDD2B8;
+  border-left: 4px solid #D97706;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.fact-row-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.preview-toggle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.preview-tabs {
+  display: inline-flex;
+  background: #E2E8F0;
+  border-radius: 7px;
+  padding: 3px;
+  gap: 3px;
+}
+.preview-tab-btn {
+  min-height: 32px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--brand-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.preview-tab-btn.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.phone-frame {
+  max-width: 310px;
+  margin: 0 auto;
+  background: #0F172A;
+  border-radius: 22px;
+  padding: 10px 9px 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+}
+.phone-notch {
+  width: 74px;
+  height: 6px;
+  background: #334155;
+  border-radius: 999px;
+  margin: 0 auto 8px;
+}
+.phone-screen {
+  background: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.phone-push {
+  background: #F1F5F9;
+  border-bottom: 1px solid #CBD5E1;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: #1E293B;
+}
+
+.newspaper-frame {
+  background: #FCFBF7;
+  border: 1px solid #C8C0AE;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.newspaper-head {
+  border-bottom: 3px double #1E293B;
+  padding: 8px 12px 6px;
+  text-align: center;
+  background: #F5F1E6;
+}
+.newspaper-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0F172A;
+}
+.newspaper-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #475569;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+.newspaper-hl {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0F172A;
+  margin: 0 0 8px;
+}
+
+.diff-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  margin-top: 8px;
+}
+
+.page-article-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.doc-type-bar .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 920px) {
+  .timeline-rail, .fact-row-link { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .timeline-rail, .fact-row-link, .page-article-cols { grid-template-columns: 1fr; }
+}
+
 /* Footer */
 .site-footer {
   max-width: 1220px;
@@ -2071,173 +2249,205 @@ window.KDSvg = (function () {
   };
 })();
 
-/* Oefening 1 (v3): Feitencheck aan de redactiedesk — zonder verklappers, met afleiders op alle bronnen (B1-K1-W3, KD p. 8) */
+/* Oefening 1 (Ronde 3): Echte redactiedesk met bronkaarten, chronologische tijdlijn,
+   bewerkbare feitennotitie (feit + bron/tijd verbinden), strijdige bewering corrigeren & live publicatiepreview
+   (B1-K1-W3, KD p. 8) */
 window.KDGame1 = (function () {
   const VARIANTS = [
     {
       id: 'A',
       label: 'Variant A · Spitsfrequentie Noorderveer',
-      briefing: 'Stel het feitenkader op voor een lokaal nieuwsbericht over buurtpont Noorderveer. Beoordeel alle vier de bronnen op herkomst en gebruiksafspraak, verifieer drie kernfeiten kruislings en kies de feitelijk gedekte kop- en montage-insteek.',
+      briefing: 'Stel op de redactiedesk het feitenkader op voor buurtpont Noorderveer. Vergelijk de bronnen op de tijdlijn, verbind elk kernfeit met bron en tijdstip in je feitennotitie, corrigeer de strijdige bewering in het concept en bekijk het effect in de publicatiepreview.',
+      articleKicker: 'AMSTERDAM-NOORD · VERVOER',
+      articleIntro: 'Reizigers over het IJ krijgen te maken met een aangepaste dienstregeling op buurtpont Noorderveer.',
+      conflictingSentence: 'Volgens berichten uit de wijk vaart de pont vanaf 1 oktober dag en nacht elke 5 minuten.',
+      correctionOptions: [
+        { id: 'ok', text: 'Vanaf 14 oktober vaart Noorderveer in de ochtendspits (07:00–09:30) elke 10 minuten tijdens een proef van 6 maanden.', valid: true },
+        { id: 'bad_heledag', text: 'Vanaf 14 oktober vaart Noorderveer de hele dag elke 10 minuten tijdens een proef van 6 maanden.', valid: false, failNote: 'Te ruim gesteld: de primaire bronnen bevestigen de 10-minutendienst alleen voor de ochtendspits.' },
+        { id: 'bad_oud', text: 'De dienstregeling blijft dit hele jaar ongewijzigd elke 15 minuten varen.', valid: false, failNote: 'Gebaseerd op het ongedateerde wijkblog met overnameverbod.' }
+      ],
       sources: [
         {
-          id: 'persbericht', tag: 'Persbericht', title: 'Veerbedrijf IJ-Noord',
-          meta: 'Gisteren 09:15 · Persafdeling (fictief)',
-          body: '“Vanaf maandag 14 oktober vaart buurtpont Noorderveer in de ochtendspits (ma–vr 07:00–09:30) elke 10 minuten in plaats van elke 15 minuten. De proef duurt 6 maanden.”',
-          rights: 'Gebruiksafspraak: vrij te citeren met bronvermelding “Veerbedrijf IJ-Noord”.',
-          pins: [{ factId: 'freq', val: '10 minuten' }, { factId: 'freq', val: '15 minuten' }, { factId: 'datum', val: '14 oktober' }, { factId: 'duur', val: '6 maanden' }],
-          reliable: true, rightsOk: true, riskReason: '',
-          draftClaim: 'elke 10 min in de ochtendspits vanaf 14 oktober (proef 6 maanden)'
-        },
-        {
-          id: 'gemeente', tag: 'Agendastuk', title: 'Besluitenlijst Stadsdeel Noord',
+          id: 'gemeente', tag: 'Agendastuk', timeLabel: '3 dagen geleden', timeShort: '3 dgn geleden · Stadsdeel Noord', orderChron: 1,
+          title: 'Besluitenlijst Stadsdeel Noord',
           meta: '3 dagen geleden · Openbaar besluit (fictief)',
           body: '“Agendapunt 4.2: Akkoord met 6 maanden spitsproef Noorderveer (10-minutendienst). Startdatum vastgesteld op 14 oktober. Tussenevaluatie volgt na kwartaal 1.”',
           rights: 'Gebruiksafspraak: openbaar bestuursstuk, vrij citeerbaar met bronvermelding “Stadsdeel Noord”.',
           pins: [{ factId: 'freq', val: '10 minuten' }, { factId: 'datum', val: '14 oktober' }, { factId: 'duur', val: '6 maanden' }, { factId: 'duur', val: 'kwartaal 1' }],
-          reliable: true, rightsOk: true, riskReason: '',
-          draftClaim: 'bevestigt spitsproef 10 min vanaf 14 oktober (6 maanden)'
+          reliable: true, rightsOk: true, riskReason: ''
         },
         {
-          id: 'wijkapp', tag: 'WijkApp', title: 'Buurtpraat Noord (@NoorderBuur88)',
-          meta: 'Gisteren 11:42 · Bericht in besloten buurtgroep (fictief)',
+          id: 'persbericht', tag: 'Persbericht', timeLabel: 'Gisteren 09:15', timeShort: 'Gisteren 09:15 · Veerbedrijf IJ-Noord', orderChron: 2,
+          title: 'Veerbedrijf IJ-Noord',
+          meta: 'Gisteren 09:15 · Persafdeling (fictief)',
+          body: '“Vanaf maandag 14 oktober vaart buurtpont Noorderveer in de ochtendspits (ma–vr 07:00–09:30) elke 10 minuten in plaats van elke 15 minuten. De proef duurt 6 maanden.”',
+          rights: 'Gebruiksafspraak: vrij te citeren met bronvermelding “Veerbedrijf IJ-Noord”.',
+          pins: [{ factId: 'freq', val: '10 minuten' }, { factId: 'freq', val: '15 minuten' }, { factId: 'datum', val: '14 oktober' }, { factId: 'duur', val: '6 maanden' }],
+          reliable: true, rightsOk: true, riskReason: ''
+        },
+        {
+          id: 'wijkapp', tag: 'WijkApp', timeLabel: 'Gisteren 11:42', timeShort: 'Gisteren 11:42 · Buurtpraat Noord', orderChron: 3,
+          title: 'Buurtpraat Noord (@NoorderBuur88)',
+          meta: 'Gisteren 11:42 · Besloten buurtgroep (fictief)',
           body: '“Hoorde bij de bakker dat de pont vanaf 1 oktober dag en nacht gratis elke 5 minuten gaat varen! Eindelijk!”',
           rights: 'Gebruiksafspraak: besloten buurtgroep — géén toestemming voor overname of publicatie.',
           pins: [{ factId: 'freq', val: '5 minuten' }, { factId: 'datum', val: '1 oktober' }, { factId: 'duur', val: '24 uur per dag' }],
           reliable: false, rightsOk: false,
-          riskReason: 'Anoniem gerucht uit besloten buurtgroep zonder verificatie én zonder overnametoestemming.',
-          draftClaim: 'claimt 5-minutendienst 24 uur per dag vanaf 1 oktober (onbevestigd)'
+          riskReason: 'Anoniem gerucht uit besloten buurtgroep zonder verificatie én zonder overnametoestemming.'
         },
         {
-          id: 'blog', tag: 'Wijkblog', title: 'Oud-Noord Actueel',
+          id: 'blog', tag: 'Wijkblog', timeLabel: 'Geen datum', timeShort: 'Geen datum · Oud-Noord Actueel', orderChron: 4,
+          title: 'Oud-Noord Actueel',
           meta: 'Geen publicatiedatum vermeld · Buurtwebsite (fictief)',
           body: '“Dienstregeling Noorderveer blijft dit hele jaar ongewijzigd elke 15 minuten; uitbreiding volgt pas over 12 maanden.”',
           rights: 'Gebruiksafspraak: “Overname van tekst en dienstregelingstabel niet toegestaan.”',
           pins: [{ factId: 'freq', val: '15 minuten' }, { factId: 'duur', val: '12 maanden' }],
           reliable: false, rightsOk: false,
-          riskReason: 'Ongedateerde secundaire bron met verouderde cijfers én overnameverbod in de gebruiksafspraak.',
-          draftClaim: 'claimt ongewijzigde 15-minutendienst voor 12 maanden (ongedateerd)'
+          riskReason: 'Ongedateerde secundaire bron met verouderde cijfers én overnameverbod in de gebruiksafspraak.'
         }
       ],
       facts: [
-        { id: 'freq', question: 'Nieuwe vaarfrequentie in de ochtendspits:', placeholder: 'Typ of prik gecontroleerde frequentie', check: function (v) { return /\b10\b/.test(v); }, hint: 'Vergelijk de nieuwe spitsfrequentie in het persbericht met agendapunt 4.2 (niet de oude 15 min).', correctDisplay: '10 minuten' },
-        { id: 'datum', question: 'Vastgestelde startdatum van de proef:', placeholder: 'Typ of prik gecontroleerde datum', check: function (v) { return /14\s*(okt|oktober|-\s*10|\/10)/i.test(v); }, hint: 'Kijk naar de datum die door beide officiële bronnen wordt bevestigd.', correctDisplay: '14 oktober' },
-        { id: 'duur', question: 'Totale looptijd van de proef:', placeholder: 'Typ of prik gecontroleerde looptijd', check: function (v) { return /\b6\b|zes/i.test(v); }, hint: 'Let op het verschil tussen de tussenevaluatie (kwartaal 1) en de totale looptijd van de proef.', correctDisplay: '6 maanden' }
+        { id: 'freq', question: 'Nieuwe vaarfrequentie ochtendspits', placeholder: 'Typ of prik frequentie', check: function (v) { return /\b10\b/.test(v); }, validSources: ['persbericht', 'gemeente'], hint: 'Vergelijk het persbericht (gisteren 09:15) met agendapunt 4.2 (3 dagen geleden).', correctDisplay: '10 minuten' },
+        { id: 'datum', question: 'Vastgestelde startdatum proef', placeholder: 'Typ of prik startdatum', check: function (v) { return /14\s*(okt|oktober|-\s*10|\/10)/i.test(v); }, validSources: ['persbericht', 'gemeente'], hint: 'Beide officiële bronnen op de tijdlijn noemen dezelfde datum in oktober.', correctDisplay: '14 oktober' },
+        { id: 'duur', question: 'Totale looptijd van de proef', placeholder: 'Typ of prik looptijd', check: function (v) { return /\b6\b|zes/i.test(v); }, validSources: ['persbericht', 'gemeente'], hint: 'Onderscheid tussenevaluatie (kwartaal 1) van de totale proefduur.', correctDisplay: '6 maanden' }
       ],
       angles: [
         { id: 'ok_spits', text: 'Kop: “Noorderveer vanaf 14 oktober elke 10 minuten in ochtendspits” · Montage: buitenshot pont + spitsreizigers + grafiek 15 → 10 min.', valid: true },
-        { id: 'bad_heledag', text: 'Kop: “Noorderveer vanaf 14 oktober de hele dag elke 10 minuten” · Montage: dagopnames met dienstregeling zonder spitstijden.', valid: false, failNote: 'Te ruim gesteld: de primaire bronnen bevestigen de 10-minutendienst alléén voor de ochtendspits (07:00–09:30).' },
+        { id: 'bad_heledag', text: 'Kop: “Noorderveer vanaf 14 oktober de hele dag elke 10 minuten” · Montage: dagopnames zonder spitstijden.', valid: false, failNote: 'Te ruim gesteld: de 10-minutendienst geldt alleen in de ochtendspits (07:00–09:30).' },
         { id: 'bad_5min', text: 'Kop: “Buurtpont vaart binnenkort vaker en gratis elke 5 minuten” · Montage: straatreacties op basis van buurtgroep.', valid: false, failNote: 'Leunt op het onbevestigde WijkApp-bericht zonder overnametoestemming.' }
-      ]
+      ],
+      previewHeadlineBad: 'Noorderveer straks dag en nacht elke 5 minuten?',
+      previewHeadlineGood: 'Noorderveer vanaf 14 oktober elke 10 minuten in ochtendspits'
     },
     {
       id: 'B',
       label: 'Variant B · Avondvaart Noorderveer',
-      briefing: 'Stel het feitenkader op voor de verruimde avondvaart van Noorderveer. Beoordeel herkomst en gebruiksafspraak van alle bronnen, verifieer drie feiten kruislings en kies de gedekte kop- en montage-insteek.',
+      briefing: 'Stel op de redactiedesk het feitenkader op voor de verruimde avondvaart van Noorderveer. Vergelijk bronnen op de tijdlijn, verbind elk feit met bron en tijdstip, corrigeer de strijdige bewering in het concept en bekijk de publicatiepreview.',
+      articleKicker: 'AMSTERDAM-NOORD · VERVOER',
+      articleIntro: 'Fietsers en avondreizigers tussen Noord en centrum krijgen op weekendavonden een ruimere dienstregeling.',
+      conflictingSentence: 'Volgens de buurtgroep vaart de pont vanaf 1 november elke avond tot middernacht met plek voor 120 fietsers.',
+      correctionOptions: [
+        { id: 'ok', text: 'Vanaf 3 november vaart Noorderveer op vrijdag- en zaterdagavond door tot 23:00 uur, met een limiet van 60 fietsers per overtocht.', valid: true },
+        { id: 'bad_elke', text: 'Vanaf 3 november vaart Noorderveer elke avond van de week tot 23:00 uur voor maximaal 60 fietsers.', valid: false, failNote: 'Te ruim gesteld: doordeweeks blijft 21:00 uur gelden; alleen vrijdag en zaterdag tot 23:00 uur.' },
+        { id: 'bad_19', text: 'Door werkzaamheden stopt de pont voorlopig al om 19:00 uur.', valid: false, failNote: 'Komt uit een ongedateerd wijkblog met overnameverbod.' }
+      ],
       sources: [
         {
-          id: 'persbericht', tag: 'Persbericht', title: 'Veerbedrijf IJ-Noord',
-          meta: 'Vandaag 08:30 · Persafdeling (fictief)',
-          body: '“Op vrijdag- en zaterdagavond vaart Noorderveer vanaf 3 november door tot 23:00 uur (was 21:00 uur). Per overtocht is plek voor maximaal 60 fietsers.”',
-          rights: 'Gebruiksafspraak: vrij te gebruiken met bronvermelding “Veerbedrijf IJ-Noord”.',
-          pins: [{ factId: 'eindtijd', val: '23:00 uur' }, { factId: 'eindtijd', val: '21:00 uur' }, { factId: 'datum', val: '3 november' }, { factId: 'cap', val: '60 fietsers' }],
-          reliable: true, rightsOk: true, riskReason: '',
-          draftClaim: 'avondvaart vrij–za tot 23:00 vanaf 3 november (max. 60 fietsers)'
-        },
-        {
-          id: 'gemeente', tag: 'Verkeersbesluit', title: 'Stadsdeel Noord',
+          id: 'gemeente', tag: 'Verkeersbesluit', timeLabel: '2 dagen geleden', timeShort: '2 dgn geleden · Stadsdeel Noord', orderChron: 1,
+          title: 'Stadsdeel Noord',
           meta: '2 dagen geleden · Openbare bekendmaking (fictief)',
           body: '“Proef avondvaart op vrijdag en zaterdag tot 23:00 uur start 3 november. Veiligheidslimiet blijft 60 fietsers per afvaart; doordeweeks blijft 21:00 uur gelden.”',
           rights: 'Gebruiksafspraak: openbare bekendmaking, vrij citeerbaar met bronvermelding “Stadsdeel Noord”.',
           pins: [{ factId: 'eindtijd', val: '23:00 uur' }, { factId: 'datum', val: '3 november' }, { factId: 'cap', val: '60 fietsers' }],
-          reliable: true, rightsOk: true, riskReason: '',
-          draftClaim: 'bevestigt vrij–za tot 23:00 en limiet 60 fietsers vanaf 3 november'
+          reliable: true, rightsOk: true, riskReason: ''
         },
         {
-          id: 'wijkapp', tag: 'WijkApp', title: 'Buurtpraat Noord (@IJFietser)',
-          meta: 'Vandaag 09:10 · Bericht in besloten buurtgroep (fictief)',
+          id: 'persbericht', tag: 'Persbericht', timeLabel: 'Vandaag 08:30', timeShort: 'Vandaag 08:30 · Veerbedrijf IJ-Noord', orderChron: 2,
+          title: 'Veerbedrijf IJ-Noord',
+          meta: 'Vandaag 08:30 · Persafdeling (fictief)',
+          body: '“Op vrijdag- en zaterdagavond vaart Noorderveer vanaf 3 november door tot 23:00 uur (was 21:00 uur). Per overtocht is plek voor maximaal 60 fietsers.”',
+          rights: 'Gebruiksafspraak: vrij te gebruiken met bronvermelding “Veerbedrijf IJ-Noord”.',
+          pins: [{ factId: 'eindtijd', val: '23:00 uur' }, { factId: 'eindtijd', val: '21:00 uur' }, { factId: 'datum', val: '3 november' }, { factId: 'cap', val: '60 fietsers' }],
+          reliable: true, rightsOk: true, riskReason: ''
+        },
+        {
+          id: 'wijkapp', tag: 'WijkApp', timeLabel: 'Vandaag 09:10', timeShort: 'Vandaag 09:10 · Buurtpraat Noord', orderChron: 3,
+          title: 'Buurtpraat Noord (@IJFietser)',
+          meta: 'Vandaag 09:10 · Besloten buurtgroep (fictief)',
           body: '“Vanaf 1 november vaart de pont elke avond tot middernacht en mogen er 120 fietsers tegelijk mee!”',
           rights: 'Gebruiksafspraak: privébericht in buurtgroep — geen toestemming voor overname.',
           pins: [{ factId: 'eindtijd', val: '00:00 uur' }, { factId: 'datum', val: '1 november' }, { factId: 'cap', val: '120 fietsers' }],
           reliable: false, rightsOk: false,
-          riskReason: 'Onbevestigde bewering uit besloten buurtgroep zonder overnametoestemming.',
-          draftClaim: 'claimt elke avond tot 00:00 en 120 fietsers (onbevestigd)'
+          riskReason: 'Onbevestigde bewering uit besloten buurtgroep zonder overnametoestemming.'
         },
         {
-          id: 'blog', tag: 'Wijkblog', title: 'NoordNieuwsjes',
+          id: 'blog', tag: 'Wijkblog', timeLabel: 'Geen datum', timeShort: 'Geen datum · NoordNieuwsjes', orderChron: 4,
+          title: 'NoordNieuwsjes',
           meta: 'Geen datum vermeld · Buurtblog (fictief)',
           body: '“Pont stopt voorlopig om 19:00 uur met ruimte voor 40 fietsers door werkzaamheden.”',
           rights: 'Gebruiksafspraak: “Alle rechten voorbehouden — geen overname zonder schriftelijk akkoord.”',
           pins: [{ factId: 'eindtijd', val: '19:00 uur' }, { factId: 'cap', val: '40 fietsers' }],
           reliable: false, rightsOk: false,
-          riskReason: 'Ongedateerd wijkblog met verouderde info én overnameverbod in de gebruiksafspraak.',
-          draftClaim: 'claimt eindtijd 19:00 en 40 fietsers (ongedateerd)'
+          riskReason: 'Ongedateerd wijkblog met verouderde info én overnameverbod.'
         }
       ],
       facts: [
-        { id: 'eindtijd', question: 'Nieuwe eindtijd op vrijdag- en zaterdagavond:', placeholder: 'Typ of prik gecontroleerd tijdstip', check: function (v) { return /23[:.]?00|23\s*uur/i.test(v); }, hint: 'Check de nieuwe eindtijd in zowel het persbericht als het verkeersbesluit (niet de oude 21:00).', correctDisplay: '23:00 uur' },
-        { id: 'datum', question: 'Startdatum van de verruimde avondvaart:', placeholder: 'Typ of prik gecontroleerde datum', check: function (v) { return /\b3\s*(nov|november|-\s*11|\/11)/i.test(v); }, hint: 'Beide primaire bronnen noemen dezelfde startdatum.', correctDisplay: '3 november' },
-        { id: 'cap', question: 'Maximum aantal fietsers per overtocht:', placeholder: 'Typ of prik gecontroleerd maximum', check: function (v) { return /\b60\b|zestig/i.test(v); }, hint: 'Bekijk de veiligheidslimiet in het verkeersbesluit en persbericht.', correctDisplay: '60 fietsers' }
+        { id: 'eindtijd', question: 'Nieuwe eindtijd vrij- en zaterdag', placeholder: 'Typ of prik eindtijd', check: function (v) { return /23[:.]?00|23\s*uur/i.test(v); }, validSources: ['persbericht', 'gemeente'], hint: 'Check de nieuwe eindtijd in het verkeersbesluit en persbericht.', correctDisplay: '23:00 uur' },
+        { id: 'datum', question: 'Startdatum avondvaart', placeholder: 'Typ of prik startdatum', check: function (v) { return /\b3\s*(nov|november|-\s*11|\/11)/i.test(v); }, validSources: ['persbericht', 'gemeente'], hint: 'Beide primaire bronnen noemen dezelfde datum in november.', correctDisplay: '3 november' },
+        { id: 'cap', question: 'Maximum fietsers per afvaart', placeholder: 'Typ of prik maximum', check: function (v) { return /\b60\b|zestig/i.test(v); }, validSources: ['persbericht', 'gemeente'], hint: 'Bekijk de veiligheidslimiet in beide officiële bronnen.', correctDisplay: '60 fietsers' }
       ],
       angles: [
         { id: 'ok_avond', text: 'Kop: “Noorderveer vanaf 3 november op vrij- en zaterdag tot 23:00 uur” · Montage: avondshot kade + fietsers + kader 60 fietsers/afvaart.', valid: true },
-        { id: 'bad_elkeavond', text: 'Kop: “Noorderveer vanaf 3 november elke avond door tot 23:00 uur” · Montage: weekoverzicht zonder onderscheid in dagen.', valid: false, failNote: 'Te ruim gesteld: doordeweeks blijft 21:00 uur gelden; alleen vrijdag en zaterdag tot 23:00 uur.' },
-        { id: 'bad_120', text: 'Kop: “Pont krijgt plek voor 120 fietsers tot middernacht” · Montage: quote uit buurtgroep.', valid: false, failNote: 'Gebaseerd op het onbevestigde WijkApp-bericht zonder overnametoestemming.' }
-      ]
+        { id: 'bad_elkeavond', text: 'Kop: “Noorderveer vanaf 3 november elke avond door tot 23:00 uur” · Montage: weekoverzicht zonder onderscheid in dagen.', valid: false, failNote: 'Te ruim gesteld: alleen vrijdag en zaterdag tot 23:00 uur.' },
+        { id: 'bad_120', text: 'Kop: “Pont krijgt plek voor 120 fietsers tot middernacht” · Montage: quote uit buurtgroep.', valid: false, failNote: 'Gebaseerd op een onbevestigd WijkApp-bericht zonder overnametoestemming.' }
+      ],
+      previewHeadlineBad: 'Pont elke avond tot middernacht met 120 fietsers?',
+      previewHeadlineGood: 'Noorderveer vanaf 3 november op vrij- en zaterdag tot 23:00 uur'
     },
     {
       id: 'C',
       label: 'Variant C · Proefvaart Noorderveer II',
-      briefing: 'Stel het feitenkader op voor de testweek van elektrische pont Noorderveer II. Beoordeel alle bronnen, verifieer drie feiten kruislings en bepaal de gedekte kop en montage-insteek.',
+      briefing: 'Stel op de redactiedesk het feitenkader op voor elektrische pont Noorderveer II. Vergelijk bronnen op de tijdlijn, verbind elk feit met bron en tijdstip, corrigeer de strijdige bewering en bekijk het effect in de publicatiepreview.',
+      articleKicker: 'AMSTERDAM-NOORD · DUURZAAM VERVOER',
+      articleIntro: 'Veerbedrijf IJ-Noord test binnenkort een volledig elektrische pont op het traject naar Amsterdam-Noord.',
+      conflictingSentence: 'Volgens omwonenden gaat de oude pont direct naar de sloop en duurt de overtocht nog maar 2 minuten voor 90 reizigers.',
+      correctionOptions: [
+        { id: 'ok', text: 'Op 21 september start een testweek met Noorderveer II (4 minuten overtocht, max. 45 reizigers); de bestaande pont blijft reserve.', valid: true },
+        { id: 'bad_def', text: 'Vanaf 21 september vervangt Noorderveer II definitief de bestaande dieselpont met een 4-minutenovertocht.', valid: false, failNote: 'Te stellig: het is een testweek en de oude pont blijft stand-by als reserve.' },
+        { id: 'bad_8', text: 'De elektrische pont is uitgesteld en de overtocht blijft 8 minuten duren.', valid: false, failNote: 'Afkomstig uit het ongedateerde hobbyblog met overnameverbod.' }
+      ],
       sources: [
         {
-          id: 'persbericht', tag: 'Persbericht', title: 'Veerbedrijf IJ-Noord',
-          meta: 'Gisteren 14:00 · Persafdeling (fictief)',
-          body: '“Op 21 september start een testweek met de elektrische pont Noorderveer II. De overtocht duurt 4 minuten (was 6 min). Tijdens de testweek mogen maximaal 45 reizigers per vaart mee.”',
-          rights: 'Gebruiksafspraak: vrij te gebruiken met bronvermelding “Veerbedrijf IJ-Noord”.',
-          pins: [{ factId: 'datum', val: '21 september' }, { factId: 'reistijd', val: '4 minuten' }, { factId: 'reistijd', val: '6 minuten' }, { factId: 'cap', val: '45 reizigers' }],
-          reliable: true, rightsOk: true, riskReason: '',
-          draftClaim: 'testweek vanaf 21 september, overtocht 4 min, max. 45 reizigers'
-        },
-        {
-          id: 'gemeente', tag: 'Register', title: 'Vergunningoverzicht Stadsdeel Noord',
+          id: 'gemeente', tag: 'Register', timeLabel: '4 dagen geleden', timeShort: '4 dgn geleden · Stadsdeel Noord', orderChron: 1,
+          title: 'Vergunningoverzicht Stadsdeel Noord',
           meta: '4 dagen geleden · Openbaar register (fictief)',
           body: '“Tijdelijke vaarvergunning Noorderveer II vanaf 21 september: overtocht 4 minuten, testcapaciteit max. 45 passagiers. Bestaande dieselpont blijft stand-by als reserve.”',
           rights: 'Gebruiksafspraak: openbaar register, vrij citeerbaar met bronvermelding “Stadsdeel Noord”.',
           pins: [{ factId: 'datum', val: '21 september' }, { factId: 'reistijd', val: '4 minuten' }, { factId: 'cap', val: '45 reizigers' }],
-          reliable: true, rightsOk: true, riskReason: '',
-          draftClaim: 'bevestigt tijdelijke vergunning 21 sept (4 min, max. 45 passagiers)'
+          reliable: true, rightsOk: true, riskReason: ''
         },
         {
-          id: 'wijkapp', tag: 'WijkApp', title: 'Buurtpraat Noord (@KadeKijker)',
-          meta: 'Gisteren 16:05 · Bericht in besloten buurtgroep (fictief)',
+          id: 'persbericht', tag: 'Persbericht', timeLabel: 'Gisteren 14:00', timeShort: 'Gisteren 14:00 · Veerbedrijf IJ-Noord', orderChron: 2,
+          title: 'Veerbedrijf IJ-Noord',
+          meta: 'Gisteren 14:00 · Persafdeling (fictief)',
+          body: '“Op 21 september start een testweek met de elektrische pont Noorderveer II. De overtocht duurt 4 minuten (was 6 min). Tijdens de testweek mogen maximaal 45 reizigers per vaart mee.”',
+          rights: 'Gebruiksafspraak: vrij te gebruiken met bronvermelding “Veerbedrijf IJ-Noord”.',
+          pins: [{ factId: 'datum', val: '21 september' }, { factId: 'reistijd', val: '4 minuten' }, { factId: 'reistijd', val: '6 minuten' }, { factId: 'cap', val: '45 reizigers' }],
+          reliable: true, rightsOk: true, riskReason: ''
+        },
+        {
+          id: 'wijkapp', tag: 'WijkApp', timeLabel: 'Gisteren 16:05', timeShort: 'Gisteren 16:05 · Buurtpraat Noord', orderChron: 3,
+          title: 'Buurtpraat Noord (@KadeKijker)',
+          meta: 'Gisteren 16:05 · Besloten buurtgroep (fictief)',
           body: '“De oude pont gaat op 21 september al naar de sloop en de nieuwe doet er maar 2 minuten over met 90 man!”',
           rights: 'Gebruiksafspraak: besloten buurtgroep — geen toestemming voor overname.',
           pins: [{ factId: 'reistijd', val: '2 minuten' }, { factId: 'cap', val: '90 reizigers' }],
           reliable: false, rightsOk: false,
-          riskReason: 'Onbevestigde bewering uit besloten buurtgroep zonder overnametoestemming.',
-          draftClaim: 'claimt sloop oude pont, 2 min en 90 reizigers (onbevestigd)'
+          riskReason: 'Onbevestigde bewering uit besloten buurtgroep zonder overnametoestemming.'
         },
         {
-          id: 'blog', tag: 'Hobbyblog', title: 'VeerSpotter',
+          id: 'blog', tag: 'Hobbyblog', timeLabel: 'Geen datum', timeShort: 'Geen datum · VeerSpotter', orderChron: 4,
+          title: 'VeerSpotter',
           meta: 'Geen datum vermeld · Liefhebberssite (fictief)',
           body: '“Elektrische pont uitgesteld; overtocht duurt dit jaar nog 8 minuten met max. 30 passagiers.”',
           rights: 'Gebruiksafspraak: “Teksten en tabellen niet overnemen voor nieuwsmedia.”',
           pins: [{ factId: 'reistijd', val: '8 minuten' }, { factId: 'cap', val: '30 reizigers' }],
           reliable: false, rightsOk: false,
-          riskReason: 'Ongedateerde hobbybron met overnameverbod in de gebruiksafspraak.',
-          draftClaim: 'claimt uitstel en 8 minuten overtocht (ongedateerd)'
+          riskReason: 'Ongedateerde hobbybron met overnameverbod.'
         }
       ],
       facts: [
-        { id: 'datum', question: 'Startdatum van de testweek:', placeholder: 'Typ of prik gecontroleerde datum', check: function (v) { return /21\s*(sep|sept|september|-\s*0?9|\/0?9)/i.test(v); }, hint: 'Zowel het persbericht als het vergunningoverzicht noemen de startdatum.', correctDisplay: '21 september' },
-        { id: 'reistijd', question: 'Overtochtduur met Noorderveer II:', placeholder: 'Typ of prik gecontroleerde duur', check: function (v) { return /\b4\b|vier/i.test(v); }, hint: 'Let op de nieuwe overtochtduur van Noorderveer II (was 6 min).', correctDisplay: '4 minuten' },
-        { id: 'cap', question: 'Maximaal aantal reizigers tijdens de testweek:', placeholder: 'Typ of prik gecontroleerde capaciteit', check: function (v) { return /\b45\b|vijfenveertig/i.test(v); }, hint: 'Bekijk de testcapaciteit in persbericht en vergunningoverzicht.', correctDisplay: '45 reizigers' }
+        { id: 'datum', question: 'Startdatum testweek', placeholder: 'Typ of prik startdatum', check: function (v) { return /21\s*(sep|sept|september|-\s*0?9|\/0?9)/i.test(v); }, validSources: ['persbericht', 'gemeente'], hint: 'Zowel het register als het persbericht noemen de startdatum.', correctDisplay: '21 september' },
+        { id: 'reistijd', question: 'Overtochtduur Noorderveer II', placeholder: 'Typ of prik duur', check: function (v) { return /\b4\b|vier/i.test(v); }, validSources: ['persbericht', 'gemeente'], hint: 'Let op de nieuwe overtochtduur (was 6 min).', correctDisplay: '4 minuten' },
+        { id: 'cap', question: 'Max. reizigers tijdens testweek', placeholder: 'Typ of prik capaciteit', check: function (v) { return /\b45\b|vijfenveertig/i.test(v); }, validSources: ['persbericht', 'gemeente'], hint: 'Bekijk de testcapaciteit in beide officiële bronnen.', correctDisplay: '45 reizigers' }
       ],
       angles: [
         { id: 'ok_elec', text: 'Kop: “Elektrische Noorderveer II start 21 september testweek met 4-minutenovertocht” · Montage: testvaart + uitleg limiet 45 reizigers.', valid: true },
-        { id: 'bad_definitief', text: 'Kop: “Elektrische Noorderveer II vervangt vanaf 21 september definitief de oude pont” · Montage: afscheid oude pont.', valid: false, failNote: 'Te stellig: het gaat om een testweek en de bestaande pont blijft volgens het register stand-by als reserve.' },
+        { id: 'bad_definitief', text: 'Kop: “Elektrische Noorderveer II vervangt vanaf 21 september definitief de oude pont” · Montage: afscheid oude pont.', valid: false, failNote: 'Te stellig: de oude pont blijft stand-by als reserve tijdens de testweek.' },
         { id: 'bad_sloop', text: 'Kop: “Oude pont direct gesloopt; nieuwe vaart in 2 minuten” · Montage: speculatie uit buurtgroep.', valid: false, failNote: 'Gebaseerd op een onbevestigd bericht zonder toestemming voor overname.' }
-      ]
+      ],
+      previewHeadlineBad: 'Oude pont naar de sloop; nieuwe in 2 minuten?',
+      previewHeadlineGood: 'Elektrische Noorderveer II start 21 september testweek'
     }
   ];
 
@@ -2251,14 +2461,20 @@ window.KDGame1 = (function () {
       state = {
         variant: v,
         sourcesOrder: KDApp.shuffle(v.sources, variantIdx + 1),
+        timelineOrder: v.sources.slice().sort(function (a, b) { return a.orderChron - b.orderChron; }),
         anglesOrder: KDApp.shuffle(v.angles, variantIdx + 7),
+        correctionOrder: KDApp.shuffle(v.correctionOptions, variantIdx + 13),
         selectedSources: {},
-        flaggedBadIds: {}, // wordt pas gevuld na Controleer of Proefcheck (geen voorzeggen bij klikken!)
+        focusedSourceId: null,
+        flaggedBadIds: {},
         factInputs: {},
+        factSources: {}, // verbindt elk feit expliciet met een gekozen bron + tijdstip!
+        correctionPick: '',
+        correctionEditorOpen: false,
         selectedAngle: '',
         mistakes: 0,
         showHelp: false,
-        statusBanner: { tone: 'tone-info', icon: 'ℹ', html: '<strong>Start op de redactiedesk:</strong> lees alle vier de bronnen, kies je betrouwbare bronnenbasis en prik of typ de geverifieerde feiten.' },
+        statusBanner: { tone: 'tone-info', icon: 'ℹ', html: '<strong>Start op de redactiedesk:</strong> bekijk de tijdlijn van bronnen, kies je betrouwbare bronnen, verbind elk feit met bron &amp; tijdstip en corrigeer de strijdige bewering.' },
         completed: false
       };
       render();
@@ -2283,56 +2499,67 @@ window.KDGame1 = (function () {
         KDApp.playTone('stop');
         state.statusBanner = {
           tone: 'tone-stop', icon: '⛔',
-          html: '<strong>' + prefix + 'Rectificatie- &amp; rechtenblokkade:</strong> Je gebruikt “' + KDApp.esc(riskyNow[0].title) + '”. ' + KDApp.esc(riskyNow[0].riskReason) + ' Haal deze bron weg en controleer je feiten opnieuw.'
+          html: '<strong>' + prefix + 'Rectificatie- &amp; rechtenblokkade:</strong> Je gebruikt “' + KDApp.esc(riskyNow[0].title) + '”. ' + KDApp.esc(riskyNow[0].riskReason) + ' Haal deze bron weg om te herstellen.'
         };
-        render();
-        return;
+        render(); return;
       }
       if (reliableNow.length < 2) {
         if (!isTrial) state.mistakes++;
         KDApp.playTone('warn');
-        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Onvoldoende verificatie:</strong> Selecteer beide primaire bronnen om de feiten kruislings te bevestigen.' };
-        render();
-        return;
+        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Onvoldoende verificatie:</strong> Kies beide primaire bronnen op de redactiedesk voor een kruischeck.' };
+        render(); return;
       }
       const wrongFacts = v.facts.filter(function (f) { return !f.check((state.factInputs[f.id] || '').trim()); });
       if (wrongFacts.length > 0) {
         if (!isTrial) state.mistakes++;
         KDApp.playTone('warn');
-        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Feitencheck incompleet:</strong> Controleer opnieuw: ' + wrongFacts.map(function (f) { return KDApp.esc(f.question); }).join(' ') };
-        render();
-        return;
+        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Feitennotitie incompleet:</strong> Controleer waarde bij: ' + wrongFacts.map(function (f) { return KDApp.esc(f.question); }).join(', ') + '.' };
+        render(); return;
+      }
+      const unlinkedFacts = v.facts.filter(function (f) { return f.validSources.indexOf(state.factSources[f.id]) === -1; });
+      if (unlinkedFacts.length > 0) {
+        if (!isTrial) state.mistakes++;
+        KDApp.playTone('warn');
+        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Bron &amp; tijdstip verbinden:</strong> Koppel in je feitennotitie een betrouwbare bron met tijdstip aan: ' + unlinkedFacts.map(function (f) { return KDApp.esc(f.question); }).join(', ') + '.' };
+        render(); return;
+      }
+      const corrObj = v.correctionOptions.find(function (c) { return c.id === state.correctionPick; });
+      if (!corrObj) {
+        if (!isTrial) state.mistakes++;
+        KDApp.playTone('warn');
+        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Strijdige bewering nog niet hersteld:</strong> Klik op de gemarkeerde zin in het concept en corrigeer deze.' };
+        render(); return;
+      }
+      if (!corrObj.valid) {
+        if (!isTrial) state.mistakes++;
+        KDApp.playTone('warn');
+        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Concepttekst nog onjuist:</strong> ' + KDApp.esc(corrObj.failNote) };
+        render(); return;
       }
       const chosenAngle = v.angles.find(function (a) { return a.id === state.selectedAngle; });
-      if (!chosenAngle) {
+      if (!chosenAngle || !chosenAngle.valid) {
         if (!isTrial) state.mistakes++;
         KDApp.playTone('warn');
-        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Insteek ontbreekt:</strong> Kies welke kop- en montage-insteek door jouw bronnen wordt gedekt.' };
-        render();
-        return;
-      }
-      if (!chosenAngle.valid) {
-        if (!isTrial) state.mistakes++;
-        KDApp.playTone('warn');
-        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Gevolg — Rectificatie-alert:</strong> ' + KDApp.esc(chosenAngle.failNote) + ' Herstel je keuze.' };
-        render();
-        return;
+        state.statusBanner = {
+          tone: 'tone-warn', icon: '⚠',
+          html: '<strong>' + prefix + (chosenAngle ? 'Rectificatie-alert:</strong> ' + KDApp.esc(chosenAngle.failNote) : 'Kies nog een gedekte kop- en montage-insteek.</strong>')
+        };
+        render(); return;
       }
 
       if (isTrial) {
         KDApp.playTone('ok');
-        state.statusBanner = { tone: 'tone-ok', icon: '✓', html: '<strong>Proefcheck geslaagd (telt niet mee):</strong> Bronnen, feiten en insteek zijn op orde. Klik op <em>Feitenkader vastleggen</em> om af te ronden.' };
-        render();
-        return;
+        state.statusBanner = { tone: 'tone-ok', icon: '✓', html: '<strong>Proefcheck geslaagd (telt niet mee):</strong> Bronnen, feitennotitie, gecorrigeerde zin en kop-insteek kloppen. Klik op <em>Feitenkader vastleggen</em>.' };
+        render(); return;
       }
 
       state.completed = true;
       KDApp.playTone('ok');
       state.statusBanner = {
         tone: 'tone-ok', icon: '✓',
-        html: '<strong>Feitenkader goedgekeurd (B1-K1-W3)!</strong> Primaire bronnen geverifieerd (' +
+        html: '<strong>Feitenkader goedgekeurd (B1-K1-W3)!</strong> Alle feiten zijn verbonden met bron en tijdstip (' +
           v.facts.map(function (f) { return KDApp.esc(f.correctDisplay); }).join(', ') +
-          ') en feitelijk gedekte kop- en montage-insteek vastgelegd.'
+          ') en de strijdige bewering is hersteld in de publicatiepreview.'
       };
       if (opts && opts.onComplete) opts.onComplete({ mistakes: state.mistakes, variant: v.id });
       render();
@@ -2342,16 +2569,21 @@ window.KDGame1 = (function () {
       const v = state.variant;
       const sel = getSelectedList();
       const filledFacts = v.facts.filter(function (f) { return (state.factInputs[f.id] || '').trim().length > 0; }).length;
+      const linkedFacts = v.facts.filter(function (f) { return Boolean(state.factSources[f.id]); }).length;
       const hasFlagged = Object.keys(state.flaggedBadIds).some(function (id) { return state.selectedSources[id]; });
+      const corrObj = v.correctionOptions.find(function (c) { return c.id === state.correctionPick; });
+      const angleObj = v.angles.find(function (a) { return a.id === state.selectedAngle; });
 
-      // Neutrale voortgang (verklapt niet of de bron goed is vóór controle!)
       const progressPct = state.completed ? 100 : Math.min(85, Math.round(
-        (sel.length > 0 ? 25 : 0) + (filledFacts / v.facts.length) * 40 + (state.selectedAngle ? 20 : 0)
+        (sel.length > 0 ? 20 : 0) + (filledFacts / v.facts.length) * 25 + (linkedFacts / v.facts.length) * 20 + (corrObj ? 10 : 0) + (angleObj ? 10 : 0)
       ));
 
-      const draftSummary = sel.length === 0
-        ? 'Nog geen bronnen geselecteerd — kies bronnen op de redactiedesk om je concept-feitenkader op te bouwen.'
-        : 'In jouw concept komen nu de claims uit ' + sel.map(function (s) { return s.title + ' (' + s.draftClaim + ')'; }).join(' + ') + '.';
+      // Live publicatiepreview tekst & status
+      const previewHeadline = angleObj
+        ? angleObj.text.replace(/^Kop:\s*“/, '').split('”')[0]
+        : (sel.some(function (s) { return !s.reliable; }) ? v.previewHeadlineBad : (sel.length >= 2 ? v.previewHeadlineGood : 'Concept: dienstregeling Noorderveer'));
+      const previewBody = corrObj ? corrObj.text : v.conflictingSentence;
+      const previewStatus = state.completed ? '✓ PUBLICATIEKLAAR' : (hasFlagged ? '⛔ RECTIFICATIERISICO' : (corrObj ? 'CONCEPT BIJGEWERKT' : '⚠ STRIJDIGE BEWERING'));
 
       container.innerHTML = `
         <section class="compact-task-bar" aria-label="Praktijkopdracht Oefening 1">
@@ -2381,37 +2613,52 @@ window.KDGame1 = (function () {
 
             ${state.showHelp ? `
               <div class="help-drawer" role="region" aria-label="Stappenplan en vaktaal">
-                <h3>Stappenplan tijdens het werk (voortgang blijft bewaard)</h3>
+                <h3>Stappenplan op de redactiedesk</h3>
                 <ol>
-                  <li>Lees bij alle vier de documenten afzender, datum én <strong>gebruiksafspraak</strong>.</li>
-                  <li>Selecteer alleen betrouwbare, gedateerde bronnen met overnametoestemming (minimaal twee voor kruischeck).</li>
-                  <li>Prik of typ de drie bevestigde kernfeiten op het feitenbord — let op oude cijfers of tussenevaluaties.</li>
-                  <li>Kies de kop- en montage-insteek die precies klopt met de bevestigde feiten (niet te breed of speculatief).</li>
+                  <li>Bekijk de <strong>chronologische bronnentijdlijn</strong> en selecteer de twee primaire bronnen met geldige gebruiksafspraak.</li>
+                  <li>Vul je <strong>feitennotitie</strong> in (typen of prikken) en verbind elk feit met de juiste <strong>bron + tijdstip</strong>.</li>
+                  <li>Klik op de gemarkeerde <strong>strijdige bewering</strong> in het concept en corrigeer deze op basis van je geverifieerde feiten.</li>
+                  <li>Kies de feitelijk gedekte kop- en montage-insteek en controleer het effect in de publicatiepreview rechts.</li>
                 </ol>
                 <div class="vaktaal-grid">
-                  <span class="vaktaal-chip"><strong>Primaire bron:</strong> oorspronkelijke, officiële afzender</span>
-                  <span class="vaktaal-chip"><strong>Kruischeck:</strong> feiten bevestigen bij ≥ 2 onafhankelijke bronnen</span>
-                  <span class="vaktaal-chip"><strong>Gebruiksafspraak:</strong> voorwaarde voor overname en bronvermelding</span>
+                  <span class="vaktaal-chip"><strong>Tijdlijncheck:</strong> actuele bron onderscheiden van oud/ongedateerd materiaal</span>
+                  <span class="vaktaal-chip"><strong>Kruischeck:</strong> feit bevestigen met ≥ 2 primaire bronnen</span>
+                  <span class="vaktaal-chip"><strong>Gebruiksafspraak:</strong> toestemming voor overname en bronvermelding</span>
                 </div>
               </div>
             ` : ''}
 
-            <div class="desk-surface" aria-label="Redactiedesk met vier bronnen">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
-                <strong style="font-size:15px;">🗂️ Redactiedesk · Beoordeel bronnen en prik relevante feiten</strong>
-                <span class="badge ${hasFlagged ? 'badge-stop' : ''}">${sel.length} bron(nen) geselecteerd</span>
+            <div class="desk-surface" aria-label="Redactiedesk met tijdlijn en vier bronkaarten">
+              <div class="source-timeline" aria-label="Chronologische bronnentijdlijn">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                  <strong style="font-size:13px;">🕒 Bronnentijdlijn (oud → nieuw · klik om bron te selecteren)</strong>
+                  <span class="badge ${hasFlagged ? 'badge-stop' : ''}">${sel.length} bron(nen) gekozen</span>
+                </div>
+                <div class="timeline-rail">
+                  ${state.timelineOrder.map(function (s) {
+                    const isSel = !!state.selectedSources[s.id];
+                    const isFlg = isSel && !!state.flaggedBadIds[s.id];
+                    return `
+                      <button type="button" class="timeline-node ${isFlg ? 'node-flagged' : (isSel ? 'node-active' : '')}" data-src-toggle="${s.id}" aria-pressed="${isSel}">
+                        <span class="timeline-time">${KDApp.esc(s.timeLabel)}</span>
+                        <span class="timeline-label">${KDApp.esc(s.tag)} · ${KDApp.esc(s.title)}</span>
+                        <span style="font-size:11px;color:var(--muted);">${isFlg ? '⛔ Verwijder' : (isSel ? '✓ Op desk gekozen' : '+ Selecteer')}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
               </div>
 
               <div class="doc-grid">
                 ${state.sourcesOrder.map(function (s) {
                   const isSel = !!state.selectedSources[s.id];
-                  const isFlagged = isSel && !!state.flaggedBadIds[s.id];
+                  const isFlg = isSel && !!state.flaggedBadIds[s.id];
                   return `
-                    <article class="doc-card ${isSel ? (isFlagged ? 'doc-flagged' : 'doc-selected') : ''}">
+                    <article class="doc-card ${isSel ? (isFlg ? 'doc-flagged' : 'doc-selected') : ''}">
                       <div class="doc-type-bar">
-                        <span class="doc-tag">${KDApp.esc(s.tag)}</span>
+                        <span class="doc-tag">${KDApp.esc(s.tag)} · ${KDApp.esc(s.timeLabel)}</span>
                         <button type="button" class="btn btn-sm ${isSel ? 'btn-active' : ''}" data-src-toggle="${s.id}" aria-pressed="${isSel}">
-                          ${isSel ? (isFlagged ? '⛔ Verwijder bron' : '✓ Geselecteerd') : '+ Kies bron'}
+                          ${isSel ? (isFlg ? '⛔ Verwijder' : '✓ Geselecteerd') : '+ Kies bron'}
                         </button>
                       </div>
                       <div>
@@ -2422,9 +2669,9 @@ window.KDGame1 = (function () {
                       <div class="doc-rights">${KDApp.esc(s.rights)}</div>
                       ${isSel ? `
                         <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
-                          <span style="font-size:11px;font-weight:700;color:var(--muted);">Prik gegeven:</span>
+                          <span style="font-size:11px;font-weight:700;color:var(--muted);">Prik naar notitie:</span>
                           ${s.pins.map(function (p) {
-                            return `<button type="button" class="fact-chip-btn" data-pin-fact="${p.factId}" data-pin-val="${KDApp.esc(p.val)}">📌 ${KDApp.esc(p.val)}</button>`;
+                            return `<button type="button" class="fact-chip-btn" data-pin-fact="${p.factId}" data-pin-val="${KDApp.esc(p.val)}" data-pin-src="${s.id}">📌 ${KDApp.esc(p.val)}</button>`;
                           }).join('')}
                         </div>
                       ` : ''}
@@ -2432,27 +2679,52 @@ window.KDGame1 = (function () {
                   `;
                 }).join('')}
               </div>
-
-              <div class="status-slot ${hasFlagged ? 'tone-stop' : 'tone-info'}" style="margin-top:12px;">
-                <span class="fb-icon" aria-hidden="true">${hasFlagged ? '⛔' : '📝'}</span>
-                <div><strong>Doorwerking op jouw conceptbericht:</strong> ${KDApp.esc(draftSummary)}</div>
-              </div>
             </div>
 
             <div class="card">
-              <h2 style="margin:0 0 8px;font-size:16px;">📌 Feitenbord &amp; gedekte kop-/montage-insteek</h2>
-              <div class="grid-equal" style="margin-bottom:12px;">
+              <h2 style="margin:0 0 8px;font-size:16px;">📝 Bewerkbare feitennotitie · Verbind elk feit met bron &amp; tijdstip</h2>
+              <div class="fact-notepad" style="margin-bottom:14px;">
                 ${v.facts.map(function (f) {
                   return `
-                    <div>
-                      <label class="field-label" for="g1-fact-${f.id}">${KDApp.esc(f.question)}</label>
-                      <input type="text" class="text-input" id="g1-fact-${f.id}" data-fact-id="${f.id}" value="${KDApp.esc(state.factInputs[f.id] || '')}" placeholder="${KDApp.esc(f.placeholder)}" autocomplete="off">
+                    <div class="fact-row-link">
+                      <div>
+                        <label class="field-label" for="g1-fact-${f.id}">${KDApp.esc(f.question)}</label>
+                        <input type="text" class="text-input" id="g1-fact-${f.id}" data-fact-id="${f.id}" value="${KDApp.esc(state.factInputs[f.id] || '')}" placeholder="${KDApp.esc(f.placeholder)}" autocomplete="off">
+                      </div>
+                      <div>
+                        <label class="field-label" for="g1-fsrc-${f.id}">Verbonden bron &amp; tijdstip</label>
+                        <select class="select-input" id="g1-fsrc-${f.id}" data-fact-src="${f.id}">
+                          <option value="">-- Kies bron + tijdstip --</option>
+                          ${state.timelineOrder.map(function (s) {
+                            return `<option value="${s.id}" ${state.factSources[f.id] === s.id ? 'selected' : ''}>${KDApp.esc(s.timeShort)}</option>`;
+                          }).join('')}
+                        </select>
+                      </div>
                     </div>
                   `;
                 }).join('')}
               </div>
 
-              <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Welke kop- en montage-insteek is feitelijk gedekt door jouw bronnen?</div>
+              <div style="font-size:14px;font-weight:700;margin-bottom:6px;">✏️ Corrigeer de strijdige bewering in het conceptartikel:</div>
+              <div class="lead-editor-sheet" style="margin-bottom:10px;">
+                ${KDApp.esc(v.articleIntro)}
+                <button type="button" class="inline-edit-token ${state.completed ? 'token-fixed' : ''} ${state.correctionEditorOpen ? 'token-open' : ''}" id="g1-corr-tok" aria-expanded="${state.correctionEditorOpen}">
+                  ✎ ${KDApp.esc(previewBody)}
+                </button>
+              </div>
+              ${state.correctionEditorOpen ? `
+                <div class="card-subtle" style="margin-bottom:12px;border-color:#2563EB;" role="region" aria-label="Strijdige bewering corrigeren">
+                  <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Vervang de strijdige bewering door de feitelijk gedekte tekst:</div>
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    ${state.correctionOrder.map(function (c) {
+                      const picked = state.correctionPick === c.id;
+                      return `<button type="button" class="btn btn-sm ${picked ? 'btn-active' : ''}" data-corr-pick="${c.id}" style="justify-content:flex-start;text-align:left;height:auto;padding:8px 10px;font-weight:500;">${picked ? '●' : '○'} ${KDApp.esc(c.text)}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Kies gedekte kop- en montage-insteek:</div>
               <div style="display:flex;flex-direction:column;gap:7px;" role="radiogroup" aria-label="Kop- en montage-insteek">
                 ${state.anglesOrder.map(function (a) {
                   const isPick = state.selectedAngle === a.id;
@@ -2467,18 +2739,36 @@ window.KDGame1 = (function () {
               <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
                 <button type="button" class="btn btn-primary" id="g1-check-btn" ${hasFlagged ? 'disabled' : ''}>Feitenkader vastleggen</button>
                 <button type="button" class="btn" id="g1-trial-btn">🧪 Proefcheck (telt niet mee)</button>
-                ${hasFlagged ? '<span class="badge badge-stop">⛔ Geblokkeerd: verwijder gemarkeerde bron</span>' : ''}
+                ${hasFlagged ? '<span class="badge badge-stop">⛔ Verwijder gemarkeerde bron</span>' : ''}
               </div>
             </div>
           </div>
 
-          <aside class="workplace-side" aria-label="Opdracht en voortgang">
+          <aside class="workplace-side" aria-label="Publicatiepreview en voortgang">
+            <div class="card">
+              <h2 style="margin:0 0 8px;font-size:15px;">📰 Live publicatiepreview</h2>
+              <div class="news-preview">
+                <div class="news-preview-masthead">
+                  <span>NOORD LOKAAL</span>
+                  <span>${previewStatus}</span>
+                </div>
+                <div class="news-preview-body">
+                  <div style="font-size:10px;font-weight:800;color:var(--brand-primary);letter-spacing:0.04em;margin-bottom:3px;">${KDApp.esc(v.articleKicker)}</div>
+                  <h3 class="news-preview-headline" style="font-size:17px;">${KDApp.esc(previewHeadline)}</h3>
+                  <p class="news-preview-lead" style="font-size:13px;">${KDApp.esc(v.articleIntro)} <span style="background:${corrObj ? '#ECFDF5' : '#FEF3C7'};padding:1px 3px;border-radius:3px;">${KDApp.esc(previewBody)}</span></p>
+                  <div style="font-size:11px;color:var(--muted);padding-top:6px;border-top:1px solid var(--border);">
+                    <strong>Gekoppelde bronnen:</strong> ${sel.length ? sel.map(function (s) { return KDApp.esc(s.title + ' (' + s.timeLabel + ')'); }).join(' · ') : 'nog geen bron gekozen'}
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <div class="card">
               <h2 style="margin:0 0 6px;font-size:15px;">Praktijkopdracht</h2>
-              <p style="margin:0 0 10px;font-size:13px;">${KDApp.esc(v.briefing)}</p>
+              <p style="margin:0 0 8px;font-size:13px;">${KDApp.esc(v.briefing)}</p>
               <div class="safety-strip" role="note">
                 <span aria-hidden="true">🛡️</span>
-                <div><strong>Redactieregel:</strong> Verifieer bij minimaal twee primaire bronnen en toets altijd de gebruiksafspraak.</div>
+                <div><strong>Redactieregel:</strong> Geen geruchten of overname zonder gebruiksafspraak; verbind elk feit met bron en tijdstip.</div>
               </div>
             </div>
 
@@ -2488,19 +2778,11 @@ window.KDGame1 = (function () {
                 <span>Fouten: ${state.mistakes}</span>
               </div>
               <span class="progress-track" aria-hidden="true"><span class="progress-fill" style="width:${progressPct}%"></span></span>
-              <ul class="checklist" aria-label="Checklist stappen">
-                <li class="${hasFlagged ? 'chk-stop' : (state.completed ? 'chk-done' : '')}">
-                  <span>${hasFlagged ? '⛔' : (state.completed ? '✓' : '1.')}</span>
-                  <span>Betrouwbare bronnen met geldige gebruiksafspraak kiezen (${sel.length} gekozen)</span>
-                </li>
-                <li class="${state.completed ? 'chk-done' : ''}">
-                  <span>${state.completed ? '✓' : '2.'}</span>
-                  <span>Drie kernfeiten invullen op het feitenbord (${filledFacts}/${v.facts.length})</span>
-                </li>
-                <li class="${state.completed ? 'chk-done' : ''}">
-                  <span>${state.completed ? '✓' : '3.'}</span>
-                  <span>Feitelijk gedekte kop- en montage-insteek vastleggen</span>
-                </li>
+              <ul class="checklist">
+                <li class="${hasFlagged ? 'chk-stop' : (state.completed ? 'chk-done' : '')}"><span>${hasFlagged ? '⛔' : (state.completed ? '✓' : '1.')}</span><span>Bronnen wegen op tijdlijn &amp; gebruiksafspraak</span></li>
+                <li class="${state.completed ? 'chk-done' : ''}"><span>${state.completed ? '✓' : '2.'}</span><span>Feitennotitie vullen + bron &amp; tijdstip koppelen (${linkedFacts}/${v.facts.length})</span></li>
+                <li class="${state.completed ? 'chk-done' : ''}"><span>${state.completed ? '✓' : '3.'}</span><span>Strijdige bewering in concept corrigeren</span></li>
+                <li class="${state.completed ? 'chk-done' : ''}"><span>${state.completed ? '✓' : '4.'}</span><span>Gedekte kop- en montage-insteek vastleggen</span></li>
               </ul>
             </div>
           </aside>
@@ -2514,11 +2796,14 @@ window.KDGame1 = (function () {
         const selNow = getSelectedList();
         const riskyNow = selNow.filter(function (s) { return !s.reliable || !s.rightsOk; });
         let msg;
-        if (riskyNow.length > 0) msg = 'Kijk kritisch naar datum, afzender en gebruiksafspraak van "' + riskyNow[0].title + '".';
-        else if (selNow.length < 2) msg = 'Selecteer twee gedateerde, officiële bronnen die elkaar bevestigen én overname toestaan.';
+        if (riskyNow.length > 0) msg = 'Bekijk datum en gebruiksafspraak van "' + riskyNow[0].title + '" — verwijder onbetrouwbare of niet-toegestane bronnen.';
+        else if (selNow.length < 2) msg = 'Kies op de tijdlijn de twee officiële, gedateerde bronnen met overnametoestemming.';
         else {
           const mf = v.facts.find(function (f) { return !f.check((state.factInputs[f.id] || '').trim()); });
-          msg = mf ? mf.hint : 'Let in Stap 3 goed op de beperkingen in tijd of proefperiode uit de primaire bronnen.';
+          if (mf) msg = mf.hint;
+          else if (v.facts.some(function (f) { return f.validSources.indexOf(state.factSources[f.id]) === -1; })) msg = 'Verbind in het notitieblok elk feit met een betrouwbare bron en tijdstip uit de keuzelijst.';
+          else if (!state.correctionPick) msg = 'Klik op de geel gemarkeerde strijdige zin in het concept om deze feitelijk te herstellen.';
+          else msg = 'Let bij zowel de conceptcorrectie als de kop-insteek op de exacte tijd- en omvangbeperking uit de primaire bronnen.';
         }
         state.statusBanner = { tone: 'tone-info', icon: '💡', html: '<strong>Hint:</strong> ' + KDApp.esc(msg) };
         KDApp.playTone('click'); render();
@@ -2527,10 +2812,15 @@ window.KDGame1 = (function () {
       container.querySelectorAll('[data-src-toggle]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const id = btn.getAttribute('data-src-toggle');
+          const wasFlagged = !!state.flaggedBadIds[id];
           state.selectedSources[id] = !state.selectedSources[id];
-          if (!state.selectedSources[id]) delete state.flaggedBadIds[id];
-          KDApp.playTone('click');
-          render();
+          if (!state.selectedSources[id]) {
+            delete state.flaggedBadIds[id];
+            if (wasFlagged) {
+              state.statusBanner = { tone: 'tone-info', icon: '✓', html: '<strong>Gemarkeerde bron verwijderd.</strong> Vul je feitennotitie aan, corrigeer de strijdige bewering en leg je feitenkader opnieuw vast.' };
+            }
+          }
+          KDApp.playTone('click'); render();
         });
       });
 
@@ -2538,9 +2828,11 @@ window.KDGame1 = (function () {
         btn.addEventListener('click', function () {
           const fid = btn.getAttribute('data-pin-fact');
           const val = btn.getAttribute('data-pin-val');
+          const sid = btn.getAttribute('data-pin-src');
           state.factInputs[fid] = val;
+          state.factSources[fid] = sid;
           KDApp.playTone('click');
-          state.statusBanner = { tone: 'tone-info', icon: '📌', html: '<strong>Gegeven op feitenbord geplaatst:</strong> ' + KDApp.esc(val) + '. Controleer of een tweede primaire bron dit bevestigt.' };
+          state.statusBanner = { tone: 'tone-info', icon: '📌', html: '<strong>Geprikt in feitennotitie:</strong> ' + KDApp.esc(val) + ' (gekoppeld aan bron + tijdstip). Controleer of de bron betrouwbaar is.' };
           render();
         });
       });
@@ -2548,6 +2840,21 @@ window.KDGame1 = (function () {
       container.querySelectorAll('[data-fact-id]').forEach(function (inp) {
         inp.addEventListener('input', function () { state.factInputs[inp.getAttribute('data-fact-id')] = inp.value; });
       });
+      container.querySelectorAll('[data-fact-src]').forEach(function (selEl) {
+        selEl.addEventListener('change', function () { state.factSources[selEl.getAttribute('data-fact-src')] = selEl.value; render(); });
+      });
+
+      container.querySelector('#g1-corr-tok').addEventListener('click', function () {
+        state.correctionEditorOpen = !state.correctionEditorOpen; KDApp.playTone('click'); render();
+      });
+      container.querySelectorAll('[data-corr-pick]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.correctionPick = b.getAttribute('data-corr-pick');
+          state.correctionEditorOpen = false;
+          KDApp.playTone('click'); render();
+        });
+      });
+
       container.querySelectorAll('[data-angle-pick]').forEach(function (btn) {
         btn.addEventListener('click', function () { state.selectedAngle = btn.getAttribute('data-angle-pick'); KDApp.playTone('click'); render(); });
       });

@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oefening 4 · Misleidende kop herstellen — MBO College Noord · KD 23357</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ED1A3B'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='18' font-weight='bold' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E">
-  
-  
-  
   <style>
 /* MBO College Noord · KD 23357 Mediaredactie · v2 Oefenwerkplaats Huisstijl */
 :root {
@@ -1149,6 +1146,187 @@ label.field-label { display: block; font-size: 13px; font-weight: 700; margin-bo
   background: linear-gradient(90deg, #1E293B 0%, #1E293B 68%, #451A03 68%, #451A03 84%, #450A0A 84%, #450A0A 100%);
 }
 
+/* Ronde 3: Bronnentijdlijn, Feitennotitieblok, Mobiel/Krant-voorvertoning & Verschilstrook */
+.source-timeline {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.timeline-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  position: relative;
+  margin-top: 8px;
+}
+.timeline-node {
+  text-align: left;
+  background: var(--surface-subtle);
+  border: 2px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--brand-text);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.timeline-node:hover { border-color: var(--brand-text); }
+.timeline-node.node-active { border-color: #1D4ED8; background: #EFF6FF; }
+.timeline-node.node-flagged { border-color: var(--stop-border); background: #FEF2F2; }
+.timeline-time { font-size: 11px; font-weight: 800; color: #1E3A5F; text-transform: uppercase; letter-spacing: 0.03em; }
+.timeline-label { font-size: 12px; font-weight: 700; line-height: 1.25; }
+
+.fact-notepad {
+  background: repeating-linear-gradient(#FFFDF7 0px, #FFFDF7 31px, #EAE2CF 32px);
+  border: 1px solid #DDD2B8;
+  border-left: 4px solid #D97706;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.fact-row-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.preview-toggle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.preview-tabs {
+  display: inline-flex;
+  background: #E2E8F0;
+  border-radius: 7px;
+  padding: 3px;
+  gap: 3px;
+}
+.preview-tab-btn {
+  min-height: 32px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--brand-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.preview-tab-btn.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.phone-frame {
+  max-width: 310px;
+  margin: 0 auto;
+  background: #0F172A;
+  border-radius: 22px;
+  padding: 10px 9px 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+}
+.phone-notch {
+  width: 74px;
+  height: 6px;
+  background: #334155;
+  border-radius: 999px;
+  margin: 0 auto 8px;
+}
+.phone-screen {
+  background: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.phone-push {
+  background: #F1F5F9;
+  border-bottom: 1px solid #CBD5E1;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: #1E293B;
+}
+
+.newspaper-frame {
+  background: #FCFBF7;
+  border: 1px solid #C8C0AE;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.newspaper-head {
+  border-bottom: 3px double #1E293B;
+  padding: 8px 12px 6px;
+  text-align: center;
+  background: #F5F1E6;
+}
+.newspaper-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0F172A;
+}
+.newspaper-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #475569;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+.newspaper-hl {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0F172A;
+  margin: 0 0 8px;
+}
+
+.diff-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  margin-top: 8px;
+}
+
+.page-article-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.doc-type-bar .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 920px) {
+  .timeline-rail, .fact-row-link { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .timeline-rail, .fact-row-link, .page-article-cols { grid-template-columns: 1fr; }
+}
+
 /* Footer */
 .site-footer {
   max-width: 1220px;
@@ -2071,13 +2249,16 @@ window.KDSvg = (function () {
   };
 })();
 
-/* Oefening 4 (v3): Redactie-CMS — neutrale bronlabels, rode-pen-doorhaling, scherpere mbo-4-afleiders & eerlijke kop-toetsing (B1-K2-W1, KD p. 10) */
+/* Oefening 4 (Ronde 3): Redactie-CMS met directe Krant/Mobiel-voorvertoning,
+   zichtbaar effect van schrappen/vervangen van misleidende woorden & bronvergelijking direct naast de kop
+   (B1-K2-W1, KD p. 10) */
 window.KDGame4 = (function () {
   const VARIANTS = [
     {
       id: 'A',
       label: 'Variant A · Buslijn 38 omleiding (2 dagen)',
-      briefing: 'In het redactie-CMS staat een misleidende conceptkop klaar over buslijn 38. Beoordeel de bronnen, streep eerst met de rode pen de overdreven termen in de oude kop door, schrijf je eigen feitelijke kop en redigeer de lead.',
+      kicker: 'VERVOER · AMSTERDAM-NOORD',
+      briefing: 'In het redactie-CMS staat een misleidende conceptkop klaar over buslijn 38. Vergelijk de bronnen direct naast de kop, schrap of vervang de misleidende woorden, schrijf je eigen feitelijke kop, redigeer de lead en bekijk het effect op mobiel en in de krant.',
       misleadingHeadline: 'SCHANDAAL: Hele wijk wekenlang zonder bus!!',
       redPenWords: [
         { w: 'SCHANDAAL:', bad: true }, { w: 'Hele', bad: true }, { w: 'wijk', bad: true },
@@ -2129,7 +2310,8 @@ window.KDGame4 = (function () {
     {
       id: 'B',
       label: 'Variant B · Zwembad Waterland (1 dag onderhoud)',
-      briefing: 'Herstel de misleidende conceptkop over Zwembad Waterland. Beoordeel de bronnen, streep met de rode pen de misleidende woorden weg, schrijf je eigen feitelijke kop en redigeer de lead.',
+      kicker: 'SPORT & WIJK · WATERLAND',
+      briefing: 'Herstel de misleidende conceptkop over Zwembad Waterland. Vergelijk de bronnen direct naast de kop, schrap of vervang misleidende woorden, schrijf je eigen feitelijke kop en controleer het effect op mobiel en in de krant.',
       misleadingHeadline: 'Zwembad voorgoed dicht na giftig water!!',
       redPenWords: [
         { w: 'Zwembad', bad: false }, { w: 'voorgoed', bad: true }, { w: 'dicht', bad: false },
@@ -2180,7 +2362,8 @@ window.KDGame4 = (function () {
     {
       id: 'C',
       label: 'Variant C · Wijkbibliotheek Banne (3 dagen)',
-      briefing: 'Herstel de misleidende conceptkop over Wijkbibliotheek Banne. Beoordeel de bronnen, streep met de rode pen de overdreven termen weg, schrijf een eigen feitelijke kop en redigeer de lead.',
+      kicker: 'CULTUUR & WIJK · BANNE',
+      briefing: 'Herstel de misleidende conceptkop over Wijkbibliotheek Banne. Vergelijk de bronnen direct naast de kop, schrap of vervang overdreven termen, schrijf een feitelijke kop en bekijk de mobiele en krantenvoorvertoning.',
       misleadingHeadline: 'Bibliotheek sluit deuren: alle boeken verdwijnen!!',
       redPenWords: [
         { w: 'Bibliotheek', bad: false }, { w: 'sluit', bad: false }, { w: 'deuren:', bad: false },
@@ -2230,6 +2413,44 @@ window.KDGame4 = (function () {
     }
   ];
 
+  function findMisleadingHits(text, spec) {
+    const raw = (text || '').trim();
+    const norm = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const hits = [];
+    spec.forbiddenTerms.forEach(function (item) {
+      if (item.re.test(norm)) hits.push(item.label);
+    });
+    if (/!{2,}|\?!|!\?/.test(raw)) hits.push('dubbele uitroeptekens (!!)');
+    if (raw.length >= 10 && raw === raw.toUpperCase()) hits.push('SCHREEUWHOOFDLETTERS');
+    return hits;
+  }
+
+  function buildDiffStripHtml(headline, v, struckWords) {
+    const struckList = v.redPenWords
+      .filter(function (_, i) { return !!struckWords[i]; })
+      .map(function (item) { return item.w; });
+    const hits = findMisleadingHits(headline, v.headlineSpec);
+    const changed = headline.trim() !== v.misleadingHeadline.trim();
+
+    let html = '';
+    if (struckList.length > 0) {
+      html += '<span><strong>Rode pen geschrapt:</strong> ' +
+        struckList.map(function (w) { return '<del style="color:#B91C1C;font-weight:700;margin-right:3px;">' + KDApp.esc(w) + '</del>'; }).join('') +
+        '</span>';
+    } else {
+      html += '<span style="color:var(--muted);"><strong>Rode pen:</strong> klik boven op misleidende woorden om ze door te halen.</span>';
+    }
+
+    if (hits.length > 0) {
+      html += '<span class="badge badge-stop" style="margin-left:auto;">⚠ Nog misleidend in kop: ' + KDApp.esc(hits.join(', ')) + '</span>';
+    } else if (changed && headline.trim().length >= 8) {
+      html += '<span class="badge badge-ok" style="margin-left:auto;">✓ Misleidende woorden verwijderd / vervangen</span>';
+    } else {
+      html += '<span class="badge badge-warn" style="margin-left:auto;">Typ je nieuwe feitelijke kop</span>';
+    }
+    return html;
+  }
+
   function mount(container, opts) {
     let variantIdx = 0;
     let state = null;
@@ -2246,9 +2467,10 @@ window.KDGame4 = (function () {
         sourcesOrder: sourcesShuffled,
         selectedSources: sel,
         flaggedBadIds: {},
-        struckWords: {}, // rode-pen doorhaling op de oude conceptkop
+        struckWords: {},
+        previewMode: 'mobiel', // 'mobiel' | 'krant'
         headline: v.misleadingHeadline,
-        lastEval: null, // rubric verschijnt pas bij Proefcheck of Voorleggen (geen live woord-voor-woord gokken!)
+        lastEval: null,
         slot1Options: KDApp.shuffle(v.leadParts.slot1.options, variantIdx + 11),
         slot2Options: KDApp.shuffle(v.leadParts.slot2.options, variantIdx + 17),
         slot1: 'bad1',
@@ -2256,7 +2478,11 @@ window.KDGame4 = (function () {
         activeSlotEditor: null,
         mistakes: 0,
         showHelp: false,
-        statusBanner: { tone: 'tone-info', icon: 'ℹ', html: '<strong>Start in het CMS:</strong> controleer welke bronnen actief staan, streep misleidende woorden met de rode pen door, herschrijf de kop en redigeer de lead.' },
+        statusBanner: {
+          tone: 'tone-info',
+          icon: 'ℹ',
+          html: '<strong>Start in het CMS:</strong> vergelijk de bronnen direct naast de kop, schrap misleidende woorden met de rode pen, vervang ze door een feitelijke kop en bekijk direct het effect op mobiel en in de krant.'
+        },
         completed: false
       };
       render();
@@ -2283,13 +2509,13 @@ window.KDGame4 = (function () {
       if (badActive.length > 0) {
         if (!isTrial) state.mistakes++;
         KDApp.playTone('stop');
-        state.statusBanner = { tone: 'tone-stop', icon: '⛔', html: '<strong>' + prefix + 'Bronblokkade:</strong> je kop leunt op een onbevestigde bron (“' + KDApp.esc(badActive[0].title) + '”). Schakel die uit en kies de officiële bron.' };
+        state.statusBanner = { tone: 'tone-stop', icon: '⛔', html: '<strong>' + prefix + 'Bronblokkade:</strong> je kop leunt op een onbevestigde bron (“' + KDApp.esc(badActive[0].title) + '”). Schakel die uit in de bronvergelijking naast de kop en kies de officiële bron.' };
         render(); return;
       }
       if (!hasPrimary) {
         if (!isTrial) state.mistakes++;
         KDApp.playTone('warn');
-        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Primaire bron ontbreekt:</strong> activeer het officiële bericht als feitenbasis.' };
+        state.statusBanner = { tone: 'tone-warn', icon: '⚠', html: '<strong>' + prefix + 'Primaire bron ontbreekt:</strong> activeer het officiële bericht in de bronvergelijking rechts als feitenbasis.' };
         render(); return;
       }
       if (struckCount === 0) {
@@ -2318,13 +2544,13 @@ window.KDGame4 = (function () {
 
       if (isTrial) {
         KDApp.playTone('ok');
-        state.statusBanner = { tone: 'tone-ok', icon: '✓', html: '<strong>Proefcheck geslaagd (telt niet mee):</strong> Bronbasis, rode-pen-analyse, eigen kop en lead zijn in orde. Klik op <em>Voorleggen aan eindredactie</em>.' };
+        state.statusBanner = { tone: 'tone-ok', icon: '✓', html: '<strong>Proefcheck geslaagd (telt niet mee):</strong> Bronbasis, rode-pen-doorhaling, eigen kop en lead zijn in orde. Klik op <em>Voorleggen aan eindredactie</em>.' };
         render(); return;
       }
 
       state.completed = true;
       KDApp.playTone('ok');
-      state.statusBanner = { tone: 'tone-ok', icon: '✓', html: '<strong>Kop en lead goedgekeurd door eindredactie (B1-K2-W1)!</strong> Jouw eigen formulering is feitelijk juist, neutraal en aantrekkelijk.' };
+      state.statusBanner = { tone: 'tone-ok', icon: '✓', html: '<strong>Kop en lead goedgekeurd door eindredactie (B1-K2-W1)!</strong> Bekijk je definitieve kop in zowel de mobiele als de kranten-voorvertoning.' };
       if (opts && opts.onComplete) opts.onComplete({ mistakes: state.mistakes, variant: v.id });
       render();
     }
@@ -2334,24 +2560,74 @@ window.KDGame4 = (function () {
       const active = activeSources();
       const hasFlagged = Object.keys(state.flaggedBadIds).some(function (id) { return state.selectedSources[id]; });
       const struckCount = Object.keys(state.struckWords).filter(function (k) { return state.struckWords[k]; }).length;
+      const liveHits = findMisleadingHits(state.headline, v.headlineSpec);
 
       const s1Obj = v.leadParts.slot1.options.find(function (o) { return o.id === state.slot1; });
       const s2Obj = v.leadParts.slot2.options.find(function (o) { return o.id === state.slot2; });
       const fullLead = v.leadParts.before1 + (s1Obj ? s1Obj.text : '') + v.leadParts.between + (s2Obj ? s2Obj.text : '') + v.leadParts.after2;
       const headChanged = state.headline.trim() !== v.misleadingHeadline.trim() && state.headline.trim().length >= 15;
 
-      // Neutrale voortgang vóór indienen
       const progress = state.completed ? 100 : Math.min(85,
-        (struckCount > 0 ? 20 : 0) + (active.length > 0 ? 20 : 0) + (headChanged ? 25 : 0) + (state.slot1 !== 'bad1' ? 10 : 0) + (state.slot2 !== 'bad1' ? 10 : 0)
+        (struckCount > 0 ? 20 : 0) + (active.length > 0 ? 20 : 0) + (headChanged && liveHits.length === 0 ? 25 : 0) + (state.slot1 !== 'bad1' ? 10 : 0) + (state.slot2 !== 'bad1' ? 10 : 0)
       );
 
-      const previewBadge = state.completed
+      const previewBadgeText = state.completed
         ? '✓ FEITELIJK'
-        : (hasFlagged || (state.lastEval && state.lastEval.hasMisleading) ? '⛔ MISLEIDEND' : 'CONCEPT');
+        : (hasFlagged || liveHits.length > 0 ? '⚠ MISLEIDEND' : 'CONCEPT BIJGEWERKT');
+      const previewBadgeClass = state.completed
+        ? 'badge-ok'
+        : (hasFlagged || liveHits.length > 0 ? 'badge-stop' : '');
 
       const activeSlotObj = state.activeSlotEditor === 'slot1'
         ? { key: 'slot1', label: v.leadParts.slot1.label, opts: state.slot1Options, cur: state.slot1 }
         : (state.activeSlotEditor === 'slot2' ? { key: 'slot2', label: v.leadParts.slot2.label, opts: state.slot2Options, cur: state.slot2 } : null);
+
+      const shownHead = state.headline.trim() || '[Typ een nieuwskop]';
+
+      const previewHtml = state.previewMode === 'krant' ? `
+        <div class="newspaper-frame" id="g4-newspaper-preview" aria-label="Kranten-voorvertoning">
+          <div class="newspaper-head">
+            <div class="newspaper-title">NOORD LOKAAL</div>
+            <div class="newspaper-meta">
+              <span>${KDApp.esc(v.kicker)}</span>
+              <span id="g4-preview-status">${previewBadgeText}</span>
+            </div>
+          </div>
+          <div style="padding:11px 12px;">
+            <h3 class="newspaper-hl" id="g4-preview-head">${KDApp.esc(shownHead)}</h3>
+            <div style="margin-bottom:8px;">${KDSvg.newsCaseArt(v.id)}</div>
+            <div class="page-article-cols" style="margin-top:4px;">
+              <div><strong>AMSTERDAM-NOORD —</strong> ${KDApp.esc(fullLead)}</div>
+              <div>De redactie controleert lokale meldingen aan de hand van officiële bronnen voordat een bericht op de voorpagina verschijnt.</div>
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin-top:8px;padding-top:6px;border-top:1px solid #D6D0C2;">
+              <strong>Bron(nen):</strong> ${active.length ? active.map(function (a) { return KDApp.esc(a.title); }).join(', ') : 'geen bron actief'}
+            </div>
+          </div>
+        </div>
+      ` : `
+        <div class="phone-frame" id="g4-mobile-preview" aria-label="Mobiele voorvertoning">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <div class="phone-push">
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:#475569;margin-bottom:2px;">
+                <strong>🔔 NOORD LOKAAL · Push</strong>
+                <span id="g4-preview-status">${previewBadgeText}</span>
+              </div>
+              <div id="g4-push-head" style="font-weight:800;line-height:1.25;color:#0F172A;">${KDApp.esc(shownHead)}</div>
+            </div>
+            <div style="padding:10px 11px;">
+              <div style="font-size:10px;font-weight:800;color:#E4002B;letter-spacing:0.04em;margin-bottom:4px;">${KDApp.esc(v.kicker)}</div>
+              <div style="margin-bottom:7px;">${KDSvg.newsCaseArt(v.id)}</div>
+              <h3 class="news-preview-headline" id="g4-preview-head" style="font-size:16px;margin-bottom:6px;">${KDApp.esc(shownHead)}</h3>
+              <p class="news-preview-lead" style="font-size:12px;margin-bottom:8px;">${KDApp.esc(fullLead)}</p>
+              <div style="font-size:11px;color:var(--muted);padding-top:6px;border-top:1px solid var(--border);">
+                <strong>Bron(nen):</strong> ${active.length ? active.map(function (a) { return KDApp.esc(a.title); }).join(', ') : 'geen bron actief'}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
 
       container.innerHTML = `
         <section class="compact-task-bar" aria-label="Praktijkopdracht Oefening 4">
@@ -2383,15 +2659,15 @@ window.KDGame4 = (function () {
               <div class="help-drawer" role="region" aria-label="Stappenplan en vaktaal">
                 <h3>Stappenplan op het CMS-opmaakbord</h3>
                 <ol>
-                  <li>Beoordeel de drie bronnen onderaan op afzender en onderbouwing; zet de betrouwbare bron(nen) aan en schakel onbevestigde berichten uit.</li>
-                  <li>Klik met de <strong>rode pen</strong> de overdreven/onbevestigde woorden in de oude conceptkop door.</li>
-                  <li>Schrijf in je eigen woorden een feitelijke nieuwskop (22–95 tekens) met onderwerp, oorzaak/gebeurtenis en juiste omvang of duur. Meerdere formuleringen zijn goed.</li>
-                  <li>Klik op de twee gemarkeerde fragmenten in de lead om feitelijke nuances en Nederlandse spelling te verbeteren.</li>
+                  <li>Vergelijk de bronnen direct in de <strong>Bronvergelijking naast de kop</strong>: activeer de officiële bron(nen) en schakel onbevestigde berichten uit.</li>
+                  <li>Klik met de <strong>rode pen</strong> de misleidende of overdreven woorden in de oude kop door; zie direct het effect in de verschilstrook.</li>
+                  <li>Vervang de oude kop door je eigen feitelijke kop (22–95 tekens) en bekijk direct hoe die oogt op <strong>📱 Mobiel</strong> én in de <strong>📰 Krant</strong>.</li>
+                  <li>Klik op de twee gemarkeerde fragmenten in de lead om feitelijke nuances en Nederlandse spelling te herstellen.</li>
                 </ol>
                 <div class="vaktaal-grid">
                   <span class="vaktaal-chip"><strong>Clickbait:</strong> overdreven kop om kliks te lokken</span>
                   <span class="vaktaal-chip"><strong>Lead:</strong> korte introductie met kernfeiten</span>
-                  <span class="vaktaal-chip"><strong>Neutraliteit:</strong> feitelijk zonder sensatie of niet-bevestigde claims</span>
+                  <span class="vaktaal-chip"><strong>Bronvergelijking:</strong> kop en lead direct toetsen aan de officiële bron</span>
                 </div>
               </div>
             ` : ''}
@@ -2400,7 +2676,10 @@ window.KDGame4 = (function () {
               <h2 style="margin:0 0 8px;font-size:16px;">✍️ Redactie-CMS · Rode pen, eigen kop &amp; inline lead</h2>
 
               <div class="redpen-bar" aria-label="Rode pen op misleidende conceptkop">
-                <div style="font-size:13px;font-weight:700;">1. Rode pen — klik overdreven of onbevestigde woorden in de oude kop door:</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                  <div style="font-size:13px;font-weight:700;">1. Rode pen — schrap misleidende woorden in de oude kop:</div>
+                  <span class="badge" style="font-size:11px;">${struckCount} woord(en) geschrapt</span>
+                </div>
                 <div class="redpen-words">
                   ${v.redPenWords.map(function (item, idx) {
                     const isStruck = !!state.struckWords[idx];
@@ -2409,9 +2688,12 @@ window.KDGame4 = (function () {
                 </div>
               </div>
 
-              <div style="margin-bottom:12px;">
+              <div style="margin-bottom:10px;">
                 <label class="field-label" for="g4-headline">2. Eigen feitelijke nieuwskop (<span id="g4-char-count">${state.headline.trim().length}</span> tekens · richtlijn 22–95 · meerdere formuleringen mogelijk)</label>
                 <input type="text" id="g4-headline" class="text-input" value="${KDApp.esc(state.headline)}" autocomplete="off">
+                <div class="diff-strip" id="g4-diff-strip" aria-live="polite">
+                  ${buildDiffStripHtml(state.headline, v, state.struckWords)}
+                </div>
               </div>
 
               <div style="font-size:13px;font-weight:700;margin-bottom:6px;">3. Klik op de twee gemarkeerde fragmenten in de lead om te redigeren:</div>
@@ -2454,51 +2736,6 @@ window.KDGame4 = (function () {
               </div>
             </div>
 
-            <div class="desk-surface" aria-label="Bronnenbasis kiezen">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
-                <strong style="font-size:14px;">🗂️ Bronnenbasis · Je bronkeuze bepaalt wat feitelijk mogelijk is</strong>
-                <span class="badge ${hasFlagged ? 'badge-stop' : ''}">${active.length} bron(nen) actief</span>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:8px;">
-                ${state.sourcesOrder.map(function (s) {
-                  const on = !!state.selectedSources[s.id];
-                  const badFlag = on && !!state.flaggedBadIds[s.id];
-                  return `
-                    <article class="doc-card ${on ? (badFlag ? 'doc-flagged' : 'doc-selected') : ''}">
-                      <div class="doc-type-bar">
-                        <span class="doc-tag">${KDApp.esc(s.tag)} · ${KDApp.esc(s.title)}</span>
-                        <button type="button" class="btn btn-sm ${on ? 'btn-active' : ''}" data-g4-src="${s.id}" aria-pressed="${on}">
-                          ${on ? (badFlag ? '⛔ Schakel uit' : '✓ Actief') : '+ Gebruik bron'}
-                        </button>
-                      </div>
-                      <div style="font-size:12px;color:var(--muted);">${KDApp.esc(s.meta)}</div>
-                      <div class="doc-quote">${KDApp.esc(s.body)}</div>
-                    </article>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          </div>
-
-          <aside class="workplace-side" aria-label="Voorpagina preview en voortgang">
-            <div class="card">
-              <h2 style="margin:0 0 8px;font-size:15px;">📰 Live voorpagina-preview</h2>
-              <div class="news-preview">
-                <div class="news-preview-masthead">
-                  <span>NOORD LOKAAL</span>
-                  <span id="g4-meter-badge">${previewBadge}</span>
-                </div>
-                <div class="news-preview-body">
-                  <div style="margin-bottom:8px;">${KDSvg.newsCaseArt(v.id)}</div>
-                  <h3 class="news-preview-headline" id="g4-preview-head">${KDApp.esc(state.headline.trim() || '[Typ een nieuwskop]')}</h3>
-                  <p class="news-preview-lead">${KDApp.esc(fullLead)}</p>
-                  <div style="font-size:12px;color:var(--muted);padding-top:8px;border-top:1px solid var(--border);">
-                    <strong>Actieve bron(nen):</strong> ${active.length ? active.map(function (a) { return KDApp.esc(a.title); }).join(', ') : 'geen'}
-                  </div>
-                </div>
-              </div>
-            </div>
-
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;font-weight:700;">
                 <span>Voortgang: ${progress}%</span>
@@ -2506,13 +2743,47 @@ window.KDGame4 = (function () {
               </div>
               <span class="progress-track" aria-hidden="true"><span class="progress-fill" style="width:${progress}%"></span></span>
               <ul class="checklist">
-                <li class="${hasFlagged ? 'chk-stop' : (state.completed ? 'chk-done' : '')}"><span>${hasFlagged ? '⛔' : (state.completed ? '✓' : '1.')}</span><span>Betrouwbare bronnenbasis instellen</span></li>
-                <li class="${struckCount > 0 ? 'chk-done' : ''}"><span>${struckCount > 0 ? '✓' : '2.'}</span><span>Misleidende woorden met rode pen doorhalen</span></li>
-                <li class="${state.completed ? 'chk-done' : ''}"><span>${state.completed ? '✓' : '3.'}</span><span>Eigen feitelijke kop &amp; lead voorleggen</span></li>
+                <li class="${hasFlagged ? 'chk-stop' : (state.completed ? 'chk-done' : '')}"><span>${hasFlagged ? '⛔' : (state.completed ? '✓' : '1.')}</span><span>Betrouwbare bronnenbasis kiezen in de bronvergelijking</span></li>
+                <li class="${struckCount > 0 && liveHits.length === 0 ? 'chk-done' : ''}"><span>${struckCount > 0 && liveHits.length === 0 ? '✓' : '2.'}</span><span>Misleidende woorden schrappen en vervangen</span></li>
+                <li class="${state.completed ? 'chk-done' : ''}"><span>${state.completed ? '✓' : '3.'}</span><span>Eigen feitelijke kop &amp; lead voorleggen aan eindredactie</span></li>
               </ul>
-              <div class="safety-strip" role="note" style="margin-top:10px;">
-                <span aria-hidden="true">🛡️</span>
-                <div><strong>Redactieregel:</strong> Toets je kop pas met <em>Proefcheck</em> of <em>Voorleggen</em> — meerdere eigen formuleringen zijn goed.</div>
+            </div>
+          </div>
+
+          <aside class="workplace-side" aria-label="Mobiel/Krant voorvertoning en bronvergelijking naast de kop">
+            <div class="card">
+              <div class="preview-toggle-bar">
+                <h2 style="margin:0;font-size:15px;">Live voorvertoning</h2>
+                <div class="preview-tabs" role="tablist" aria-label="Kies voorvertoning">
+                  <button type="button" class="preview-tab-btn ${state.previewMode === 'mobiel' ? 'active' : ''}" data-g4-preview="mobiel" role="tab" aria-selected="${state.previewMode === 'mobiel'}">📱 Mobiel</button>
+                  <button type="button" class="preview-tab-btn ${state.previewMode === 'krant' ? 'active' : ''}" data-g4-preview="krant" role="tab" aria-selected="${state.previewMode === 'krant'}">📰 Krant</button>
+                </div>
+              </div>
+              ${previewHtml}
+            </div>
+
+            <div class="desk-surface" aria-label="Bronvergelijking direct naast de kop" style="padding:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+                <strong style="font-size:14px;">🔎 Bronvergelijking naast de kop</strong>
+                <span class="badge ${hasFlagged ? 'badge-stop' : ''}">${active.length} bron(nen) actief</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${state.sourcesOrder.map(function (s) {
+                  const on = !!state.selectedSources[s.id];
+                  const badFlag = on && !!state.flaggedBadIds[s.id];
+                  return `
+                    <article class="doc-card ${on ? (badFlag ? 'doc-flagged' : 'doc-selected') : ''}" style="padding:10px 11px;">
+                      <div class="doc-type-bar">
+                        <span class="doc-tag">${KDApp.esc(s.tag)} · ${KDApp.esc(s.title)}</span>
+                        <button type="button" class="btn btn-sm ${on ? 'btn-active' : ''}" data-g4-src="${s.id}" aria-pressed="${on}" style="min-height:32px;padding:3px 9px;font-size:12px;">
+                          ${on ? (badFlag ? '⛔ Schakel uit' : '✓ Actief') : '+ Gebruik'}
+                        </button>
+                      </div>
+                      <div style="font-size:11px;color:var(--muted);">${KDApp.esc(s.meta)}</div>
+                      <div class="doc-quote" style="font-size:12.5px;margin-top:4px;padding:6px 8px;">${KDApp.esc(s.body)}</div>
+                    </article>
+                  `;
+                }).join('')}
               </div>
             </div>
           </aside>
@@ -2527,8 +2798,8 @@ window.KDGame4 = (function () {
         const badNow = activeNow.filter(function (s) { return !s.reliable; });
         const curEv = KDApp.evaluateHeadline(state.headline, v.headlineSpec);
         let msg;
-        if (badNow.length > 0) msg = 'Kijk naar afzender en bronvermelding van "' + badNow[0].title + '" — schakel onbevestigde berichten uit.';
-        else if (!activeNow.some(function (s) { return s.id === v.sources[0].id; })) msg = 'Activeer de officiële primaire bron als feitenbasis.';
+        if (badNow.length > 0) msg = 'Kijk in de bronvergelijking naar afzender en bronvermelding van "' + badNow[0].title + '" — schakel onbevestigde berichten uit.';
+        else if (!activeNow.some(function (s) { return s.id === v.sources[0].id; })) msg = 'Activeer de officiële primaire bron in de bronvergelijking rechts als feitenbasis.';
         else if (struckCount === 0) msg = 'Klik op de overdreven woorden in de oude kop om ze met de rode pen door te halen.';
         else if (!curEv.allPass) {
           const f = curEv.checks.find(function (c) { return !c.pass; });
@@ -2536,6 +2807,13 @@ window.KDGame4 = (function () {
         } else msg = 'Let bij de twee fragmenten in de lead op exacte omvang (welke lijn/welk bad) en werkwoordspelling (stam+t / enkelvoud).';
         state.statusBanner = { tone: 'tone-info', icon: '💡', html: '<strong>Hint:</strong> ' + KDApp.esc(msg) };
         KDApp.playTone('click'); render();
+      });
+
+      container.querySelectorAll('[data-g4-preview]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.previewMode = btn.getAttribute('data-g4-preview');
+          KDApp.playTone('click'); render();
+        });
       });
 
       container.querySelectorAll('[data-redpen]').forEach(function (btn) {
@@ -2549,8 +2827,15 @@ window.KDGame4 = (function () {
       container.querySelectorAll('[data-g4-src]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const id = btn.getAttribute('data-g4-src');
+          const wasFlagged = !!state.flaggedBadIds[id];
           state.selectedSources[id] = !state.selectedSources[id];
-          if (!state.selectedSources[id]) delete state.flaggedBadIds[id];
+          if (!state.selectedSources[id]) {
+            delete state.flaggedBadIds[id];
+            if (wasFlagged) {
+              state.lastEval = null;
+              state.statusBanner = { tone: 'tone-info', icon: '✓', html: '<strong>Onbevestigde bron uitgeschakeld.</strong> Vergelijk de officiële bron naast de kop, herschrijf de kop en leg opnieuw voor.' };
+            }
+          }
           KDApp.playTone('click'); render();
         });
       });
@@ -2558,8 +2843,20 @@ window.KDGame4 = (function () {
       const headInput = container.querySelector('#g4-headline');
       headInput.addEventListener('input', function () {
         state.headline = headInput.value;
+        state.lastEval = null;
+        const rubEl = container.querySelector('#g4-rubric-list');
+        if (rubEl) rubEl.remove();
+        const val = state.headline.trim() || '[Typ een nieuwskop]';
         const cc = container.querySelector('#g4-char-count'); if (cc) cc.textContent = String(state.headline.trim().length);
-        const ph = container.querySelector('#g4-preview-head'); if (ph) ph.textContent = state.headline.trim() || '[Typ een nieuwskop]';
+        const ph = container.querySelector('#g4-preview-head'); if (ph) ph.textContent = val;
+        const pushH = container.querySelector('#g4-push-head'); if (pushH) pushH.textContent = val;
+        const diffEl = container.querySelector('#g4-diff-strip');
+        if (diffEl) diffEl.innerHTML = buildDiffStripHtml(state.headline, v, state.struckWords);
+        const stEl = container.querySelector('#g4-preview-status');
+        if (stEl && !state.completed) {
+          const hitsNow = findMisleadingHits(state.headline, v.headlineSpec);
+          stEl.textContent = (hasFlagged || hitsNow.length > 0) ? '⚠ MISLEIDEND' : 'CONCEPT BIJGEWERKT';
+        }
       });
 
       container.querySelector('#g4-tok-1').addEventListener('click', function () {
